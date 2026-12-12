@@ -1,0 +1,10 @@
+{
+  "name": "reachflow",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "ReachFlow: a transparent outreach cadence generator for DS2.",
+  "scripts": {
+    "test": "node --test"
+  }
+}
