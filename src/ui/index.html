@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ReachFlow</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <header><p class="eyebrow">DS2 · local planning tool</p><h1>ReachFlow</h1><p>Sales Outreach Cadence Generator</p></header>
+    <section class="card"><h2>Define the search</h2><form id="cadence-form">
+      <div class="grid"><label>Planning days<input id="horizon" type="number" min="0" max="7" value="3"></label><label>Exact contacts<input id="contacts" type="number" min="0" max="7" value="2"></label><label>Minimum gap<input id="gap" type="number" min="1" max="7" value="1"></label></div>
+      <div class="section-heading"><h3>Templates</h3><button id="add-template" type="button">+ Add</button></div>
+      <div id="templates"></div><p class="hint">The first contact is Email, then channels alternate. W means wait.</p><button class="primary" type="submit">Execute algorithm</button>
+    </form></section>
+    <section class="card" aria-live="polite"><div class="section-heading"><h2>Result</h2><span id="status">Not run</span></div><div id="result"><p class="muted">Enter inputs and execute the algorithm.</p></div></section>
+    <section class="card explanation"><h2>How it works</h2><p><strong>Recursive date count:</strong> each available day is skipped or selected, moving ahead by the minimum gap.</p><code>D(t,r) = D(t+1,r) + D(t+g,r−1)</code><p><strong>Counting principle:</strong> template choices for each alternating contact position are multiplied, then multiplied by the date-pattern count.</p><code>N = D × P</code></section>
+    <footer>ReachFlow creates draft schedules only. It does not send messages, make calls, or store recipients.</footer>
+  </main><script src="app.js"></script>
+</body>
+</html>

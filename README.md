@@ -4,7 +4,7 @@ ReachFlow is a proposed Discrete Structures 2 project that models a small outrea
 
 ReachFlow generates draft plans only. It is not an email sender, calling tool, CRM, lead database, AI copywriter, permission detector, reply tracker, appointment scheduler, or claim of improved sales performance.
 
-This repository is an initial project scaffold. The application, algorithms, UI, test execution evidence, screenshots, and final documentation have not been implemented yet.
+This repository now contains a small local implementation baseline. It is intentionally dependency-light and remains subject to team review, validation, and instructor policy.
 
 ## Project objectives
 
@@ -43,7 +43,13 @@ These are planned capabilities only. No feature is currently implemented in this
 
 ## Technology stack
 
-**Undecided.** The project guide permits the team to select its programming language and development tools. The project draft does not specify a language, framework, database, or deployment platform. Do not infer a stack from this repository structure; record the team decision here when it is made.
+The implementation baseline uses:
+
+- Python standard library for the local HTTP backend and algorithm module;
+- HTML, CSS, and browser JavaScript for the frontend;
+- Python `unittest` for algorithm tests.
+
+This is a practical baseline choice, not an instructor-approved final stack. No database or third-party dependency is required.
 
 ## Repository structure
 
@@ -60,9 +66,9 @@ reachflow/
 │       └── ReachFlow_DS2_Documentation_1-10_REVIEW.pdf
 ├── src/
 │   ├── README.md
-│   ├── algorithms/       # Mathematical algorithm implementations later
-│   ├── application/      # Application entry point and orchestration later
-│   └── ui/               # Simple functional UI later
+│   ├── algorithms/       # Recursive counting and assignment logic
+│   ├── application/      # Local HTTP backend
+│   └── ui/               # Browser UI
 ├── tests/
 │   ├── README.md
 │   └── cases/            # At least five documented cases and later results
@@ -74,11 +80,29 @@ reachflow/
     └── README.md         # Presentation and run-through checklist
 ```
 
-Placeholder README files explain the purpose of currently empty directories. No source code or algorithm implementation is included yet.
+The source modules are intentionally small and readable so the team can trace and explain the mathematical reasoning.
+
+## Run locally
+
+From the repository root:
+
+```powershell
+python src/application/server.py
+```
+
+Open <http://127.0.0.1:3000>. Stop the server with `Ctrl+C`.
+
+Run the algorithm tests with:
+
+```powershell
+python -m unittest discover -s tests -p "test_*.py"
+```
+
+The backend exposes `GET /api/health` and `POST /api/generate`. The request and response behavior is documented in [functional-requirements.md](docs/functional-requirements.md).
 
 ## Project status
 
-**Planning and repository setup.** The documentation draft covers Sections 1-10 only and is marked for team review. The official guide requires 15 documentation sections, source code, a working application, run instructions, screenshots of actual execution, test results, and a group presentation. Instructor approval, deadline, technology stack, measured runtime, usability evidence, and sales impact are not established by the supplied materials.
+**Implementation baseline for team review.** The repository has a local backend, browser frontend, functional requirements, and initial automated tests. The documentation draft covers Sections 1-10 only and is marked for team review. The official guide still requires final documentation Sections 1-15, screenshots of actual execution, complete validation, test results, and a group presentation. Instructor approval, deadline, measured runtime, usability evidence, and sales impact remain unestablished.
 
 ## Source references
 
