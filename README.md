@@ -36,20 +36,72 @@ The local implementation is intentionally small and dependency-light. It include
 - Explanation area showing the formulas, recursive state, branch choices, and result.
 - JSON endpoints for health checks and schedule generation.
 
-## UI screenshots
+## Screenshots
 
-The screenshots below show the real planner running against the local backend. They cover the initial state, a completed worked example, the preview cap, and validation feedback.
+These screenshots show the ReachFlow planner running against the real local backend. The captured states document the primary flow, boundary cases, validation feedback, and the system design.
 
-<div align="center">
+### Planner interface
 
-  <img src="screenshots/ui/01-initial.png" alt="ReachFlow initial planner state" width="48%" />
-  <img src="screenshots/ui/02-worked-example.png" alt="ReachFlow worked example with generated schedules" width="48%" />
-  <img src="screenshots/ui/03-preview-cap.png" alt="ReachFlow preview capped at 100 schedules" width="48%" />
-  <img src="screenshots/ui/07-validation-error.png" alt="ReachFlow validation error state" width="48%" />
+The initial screen introduces the problem, scope boundary, inputs, and the three-step workflow.
 
-</div>
+<p align="center">
+  <img src="screenshots/ui/01-initial.png" alt="ReachFlow initial planner state" width="92%" />
+</p>
 
-See the [complete UI screenshot index](screenshots/ui/README.md) for the system design diagram, all captured states, inputs, requirements, and reproduction command.
+### Generated schedules
+
+<table>
+  <tr>
+    <th>Worked example</th>
+    <th>Preview cap</th>
+  </tr>
+  <tr>
+    <td><img src="screenshots/ui/02-worked-example.png" alt="ReachFlow worked example with generated schedules" width="100%" /></td>
+    <td><img src="screenshots/ui/03-preview-cap.png" alt="ReachFlow preview capped at 100 schedules" width="100%" /></td>
+  </tr>
+</table>
+
+### Boundary states
+
+<table>
+  <tr>
+    <th>Empty plan</th>
+    <th>No date pattern fits</th>
+  </tr>
+  <tr>
+    <td><img src="screenshots/ui/04-empty-plan.png" alt="ReachFlow empty plan with zero contacts" width="100%" /></td>
+    <td><img src="screenshots/ui/05-zero-spacing.png" alt="ReachFlow zero schedules caused by spacing" width="100%" /></td>
+  </tr>
+  <tr>
+    <th>Missing channel template</th>
+    <th>Backend unavailable</th>
+  </tr>
+  <tr>
+    <td><img src="screenshots/ui/06-zero-missing-channel.png" alt="ReachFlow zero schedules caused by a missing Call template" width="100%" /></td>
+    <td><img src="screenshots/ui/08-backend-unavailable.png" alt="ReachFlow backend unavailable state" width="100%" /></td>
+  </tr>
+</table>
+
+### Validation states
+
+<table>
+  <tr>
+    <th>Input validation</th>
+    <th>Template validation</th>
+  </tr>
+  <tr>
+    <td><img src="screenshots/ui/07-validation-error.png" alt="ReachFlow input validation errors" width="100%" /></td>
+    <td><img src="screenshots/ui/07b-template-errors.png" alt="ReachFlow template validation errors" width="100%" /></td>
+  </tr>
+</table>
+
+### System design
+
+<p align="center">
+  <img src="screenshots/ui/00-system-design.png" alt="ReachFlow system design diagram" width="92%" />
+</p>
+
+See the [complete UI screenshot index](screenshots/ui/README.md) for captured inputs, requirements, and the reproduction command.
 
 ## Mathematical foundation
 
