@@ -1,6 +1,6 @@
 # ReachFlow: Sales Outreach Cadence Generator
 
-ReachFlow is a proposed Discrete Structures 2 project that models a small outreach-planning problem as a finite, inspectable search. Given a planning horizon, an exact number of contact steps, a minimum gap, and a small library of fixed Email and Call templates, the eventual application will count and preview schedules that satisfy explicit rules.
+ReachFlow is a proposed Discrete Structures 2 project that models a small outreach-planning problem as a finite, inspectable search. Given a planning horizon, an exact number of contact steps, a minimum gap, and a small library of fixed Email and Call templates, the application counts every schedule that satisfies explicit rules and previews up to 100 of them.
 
 ReachFlow generates draft plans only. It is not an email sender, calling tool, CRM, lead database, AI copywriter, permission detector, reply tracker, appointment scheduler, or claim of improved sales performance.
 
@@ -28,7 +28,9 @@ The recommended scope meaningfully implements two DS2 concepts:
 
 The official guide allows Mathematical Induction, Recursive Definitions and Structural Induction, Fundamental Counting Principle, and Permutation and Combination. The current draft intentionally commits to two meaningful concepts rather than claiming four. Any change requires team and instructor review.
 
-## Planned features
+## Features
+
+Implemented in the local baseline (backend PR #38, UI PR #39), with automated evidence:
 
 - Input form for horizon, exact contact count, minimum gap, and fixed templates.
 - Validation for bounds, duplicate IDs, the reserved wait ID `W`, channels, and preview text.
@@ -36,10 +38,13 @@ The official guide allows Mathematical Induction, Recursive Definitions and Stru
 - Exact count of feasible date patterns, template factors, valid schedules, and unrestricted comparison count.
 - Deterministic schedule preview with waits represented by `W` and a 100-schedule display cap.
 - Explanation area showing the formulas and computation path.
-- Test cases and execution evidence.
-- Final documentation, UI screenshots, and demonstration materials required by the project guide.
 
-These are planned capabilities only. No feature is currently implemented in this scaffold.
+Still to do (milestones M4 and M5):
+
+- The guide's documented five-case test table with actual outputs.
+- Final documentation, UI screenshots, and demonstration materials.
+
+"Implemented" means the code and tests exist. Team review, the ability of every member to explain the work, and instructor approval are tracked separately in [requirements-traceability.md](docs/requirements-traceability.md).
 
 ## Technology stack
 
@@ -47,7 +52,8 @@ The implementation baseline uses:
 
 - Python standard library for the local HTTP backend and algorithm module;
 - HTML, CSS, and browser JavaScript for the frontend;
-- Python `unittest` for algorithm tests.
+- Python `unittest` for algorithm and HTTP tests;
+- Node 22+ and Chrome or Edge for the optional headless UI check (development only; not needed to run the app).
 
 This is a practical baseline choice, not an instructor-approved final stack. No database or third-party dependency is required.
 
@@ -58,9 +64,12 @@ reachflow/
 ├── README.md
 ├── .gitignore
 ├── docs/
-│   ├── README.md
-│   ├── documentation-outline.md
-│   ├── requirements-traceability.md
+│   ├── README.md                     # Index of all documents
+│   ├── prd.md, functional-requirements.md
+│   ├── backend-math-spec.md, stack-baseline.md
+│   ├── requirements-traceability.md, scope-review.md, requirements-review.md
+│   ├── ui-verification.md
+│   ├── milestones.md, role-task-plan.md, documentation-outline.md
 │   └── references/
 │       ├── Discrete_Structures_2_Student_Project_Guide.pdf
 │       └── ReachFlow_DS2_Documentation_1-10_REVIEW.pdf
@@ -71,6 +80,9 @@ reachflow/
 │   └── ui/               # Browser UI
 ├── tests/
 │   ├── README.md
+│   ├── test_reachflow.py # Algorithm tests
+│   ├── test_server.py    # HTTP tests
+│   ├── ui/               # Headless UI check
 │   └── cases/            # At least five documented cases and later results
 ├── screenshots/
 │   ├── README.md
@@ -98,11 +110,17 @@ Run the algorithm tests with:
 python -m unittest discover -s tests -p "test_*.py"
 ```
 
-The backend exposes `GET /api/health` and `POST /api/generate`. The request and response behavior is documented in [functional-requirements.md](docs/functional-requirements.md).
+Run the UI check (starts its own server on port 3123):
+
+```powershell
+node tests/ui/ui_check.mjs
+```
+
+The backend exposes `GET /api/health` and `POST /api/generate`. The request and response behavior is documented in [backend-math-spec.md](docs/backend-math-spec.md).
 
 ## Project status
 
-**Implementation baseline for team review.** The repository has a local backend, browser frontend, functional requirements, and initial automated tests. The documentation draft covers Sections 1-10 only and is marked for team review. The official guide still requires final documentation Sections 1-15, screenshots of actual execution, complete validation, test results, and a group presentation. Instructor approval, deadline, measured runtime, usability evidence, and sales impact remain unestablished.
+**Implementation baseline for team review.** The backend (M1–M2) and UI (M3) are implemented with 30 automated tests and 14 UI checks. Scope and requirements reviews are recorded in `docs/` and await team sign-off. The documentation draft covers Sections 1-10 only and is marked for team review. The official guide still requires final documentation Sections 1-15, screenshots of actual execution, complete validation, test results, and a group presentation. Instructor approval, deadline, measured runtime, usability evidence, and sales impact remain unestablished.
 
 ## Source references
 
