@@ -147,9 +147,8 @@ class ServerTests(unittest.TestCase):
                 self.assertEqual(body, (root / file).read_bytes())
 
         code, headers, body = self.request("GET", "/")
-        self.assertEqual(code, 302)
-        self.assertEqual(headers["Location"], "/landing/")
-        self.assertEqual(body, b"")
+        self.assertEqual(code, 200)
+        self.assertIn(b"Open the planner", body)
 
         code, headers, body = self.request("GET", "/landing/")
         self.assertEqual(code, 200)
