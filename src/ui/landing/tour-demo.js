@@ -86,10 +86,6 @@ window.tourDemo = (() => {
     // The demo is silent: the planner's click sounds fail quietly without an AudioContext.
     win.AudioContext = undefined;
     win.webkitAudioContext = undefined;
-    // The planner moves focus on reset and on "+ Add template". Inert does not stop a script's
-    // focus() inside the iframe, and focus there would take it from the visitor and scroll
-    // this page, so the demo's planner never takes focus.
-    win.HTMLElement.prototype.focus = () => {};
     const style = doc.createElement("style");
     style.textContent =
       "html, .schedule-scroll { scrollbar-width: none; } ::-webkit-scrollbar { display: none; }" +
