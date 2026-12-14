@@ -20,7 +20,7 @@ None of these statuses means the instructor has approved anything.
 | Simple functional UI | `src/ui/` | Implemented | `node tests/ui/ui_check.mjs`: 14/14 (`docs/ui-verification.md`) | Manual screen reader, cross-browser and phone checks |
 | Actual user inputs and computed outputs | `demo/`, `screenshots/demonstration/`, `tests/cases/` | Partial | Automated runs drive real inputs through the real backend and UI | Smoke test with actual inputs (#24); record actual outputs and Pass/Fail (#26) |
 | At least five test cases | `tests/cases/`, `tests/` | Partial | 30 automated algorithm and HTTP tests, plus 14 UI checks | The guide's five-case table of input, expected, actual and status (#18) |
-| UI and execution screenshots | `screenshots/ui/`, `screenshots/demonstration/` | Not started | `node tests/ui/ui_check.mjs --screenshots screenshots/ui` can capture all UI states | System design and UI screenshots (#30) |
+| UI and execution screenshots | `screenshots/ui/`, `screenshots/demonstration/` | Partial | System design diagram and nine UI state screenshots in `screenshots/ui/` (#30), captured by `node tests/ui/ui_check.mjs --screenshots screenshots/ui` | Screenshots of the actual demonstration run (#24, #26) |
 | Presentation and demonstration | `demo/README.md` | Not started | Checklist outline only | Demonstration checklist (#34); member readiness review (#36) |
 
 ## Product requirements coverage

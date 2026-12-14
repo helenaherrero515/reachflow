@@ -4,12 +4,14 @@ Evidence for milestone M3 (`[F-M3-01]` to `[F-M3-05]`, issues #12–#16) against
 
 ## How to reproduce
 
-Requires Python 3.11+, Node 22+ (for its built-in `WebSocket`) and Chrome or Edge. Set `CHROME_PATH` if the browser is not installed in a standard location.
+Requires Python 3.10+, Node 22+ (for its built-in `WebSocket`) and Chrome or Edge. Set `CHROME_PATH` if the browser is not installed in a standard location.
 
 ```sh
 node tests/ui/ui_check.mjs                        # 14 checks, exit code 1 on any failure
 node tests/ui/ui_check.mjs --screenshots <dir>    # also writes one PNG per UI state
 ```
+
+The checks run at 1000 px wide. With `--screenshots` the window is 1280 px wide, so the images show the desktop layout. The curated set is in [`screenshots/ui/`](../screenshots/ui/README.md).
 
 The script starts the real backend (`src/application/server.py` on port 3123), runs the real UI in headless Chrome and drives it through the Chrome DevTools Protocol. Every number it checks comes from `POST /api/generate`; the UI contains no hard-coded answers. For check UI-14 it stops the backend partway through the run. The checks follow the API contract in [backend-math-spec.md](backend-math-spec.md).
 
