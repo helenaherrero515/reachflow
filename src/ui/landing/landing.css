@@ -502,3 +502,11 @@ footer a:hover { color: #fff; }
   @keyframes rf-page-out { to { opacity: 0; } }
   @keyframes rf-page-in { from { opacity: 0; } }
 }
+
+/* ---------- Phones: corner arrow ---------- */
+@media (max-width: 760px) {
+  /* "Open planner" shrinks to a round arrow button; the name stays for screen readers. */
+  .corner-cta { justify-content: center; width: 42px; height: 42px; padding: 0; border-radius: 50%; font-size: 18px; }
+  .corner-cta .cta-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .corner-cta::after, .corner-cta:hover::after { content: "↗"; max-width: none; margin: 0; opacity: 1; transform: none; }
+}
