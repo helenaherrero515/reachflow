@@ -151,5 +151,6 @@ class ServerTests(unittest.TestCase):
         self.assertIn(b"Open the planner", body)
 
         code, headers, body = self.request("GET", "/landing/")
-        self.assertEqual(code, 200)
-        self.assertIn(b"Open the planner", body)
+        self.assertEqual(code, 302)
+        self.assertEqual(headers["Location"], "/")
+        self.assertEqual(body, b"")
