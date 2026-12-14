@@ -57,7 +57,16 @@
       <div id="result" tabindex="-1"><p class="muted">Enter inputs and execute the algorithm.</p></div>
     </section>
 
-    <section class="card explanation"><h2>How it works</h2><p><strong>Recursive date count:</strong> each available day is skipped or selected, moving ahead by the minimum gap.</p><code>D(t,r) = D(t+1,r) + D(t+g,r−1)</code><p><strong>Counting principle:</strong> template choices for each alternating contact position are multiplied, then multiplied by the date-pattern count.</p><code>N = D × P</code></section>
+    <section class="card explanation" aria-labelledby="explain-heading">
+      <h2 id="explain-heading">How it works</h2>
+      <p><strong>1. Recursive date count.</strong> <i>D(t, r)</i> counts the ways to place the remaining <i>r</i> contacts from day <i>t</i> on. Each day is either skipped (move to day <i>t</i> + 1) or used (the next contact can come no earlier than day <i>t</i> + <i>g</i>).</p>
+      <code>D(t, r) = D(t+1, r) + D(t+g, r−1)</code>
+      <p>Base cases: <i>D(t, 0) = 1</i> (every contact is placed), and <i>D(t, r) = 0</i> when fewer than <i>r</i> days remain.</p>
+      <p><strong>2. Counting principle.</strong> For a fixed date pattern, each contact position chooses independently from the templates of its required channel, so the choices multiply.</p>
+      <code>P = e × c × e × …  (one factor per contact)</code>
+      <code>N = D(1, r) × P</code>
+      <p>Here <i>e</i> and <i>c</i> are the numbers of Email and Call templates. The unrestricted comparison, (<i>k</i> + 1)<sup><i>t</i></sup>, puts any of the <i>k</i> templates or a wait on every day with no rules applied.</p>
+    </section>
 
     <footer>ReachFlow creates draft schedules only. It does not send messages, make calls or store recipients.</footer>
   </main>
