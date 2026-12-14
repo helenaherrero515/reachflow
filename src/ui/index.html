@@ -8,15 +8,68 @@
 </head>
 <body>
   <main>
-    <header><p class="eyebrow">DS2 · local planning tool</p><h1>ReachFlow</h1><p>Sales Outreach Cadence Generator</p></header>
-    <section class="card"><h2>Define the search</h2><form id="cadence-form">
-      <div class="grid"><label>Planning days<input id="horizon" type="number" min="0" max="7" value="3"></label><label>Exact contacts<input id="contacts" type="number" min="0" max="7" value="2"></label><label>Minimum gap<input id="gap" type="number" min="1" max="7" value="1"></label></div>
-      <div class="section-heading"><h3>Templates</h3><button id="add-template" type="button">+ Add</button></div>
-      <div id="templates"></div><p class="hint">The first contact is Email, then channels alternate. W means wait.</p><button class="primary" type="submit">Execute algorithm</button>
-    </form></section>
-    <section class="card" aria-live="polite"><div class="section-heading"><h2>Result</h2><span id="status">Not run</span></div><div id="result"><p class="muted">Enter inputs and execute the algorithm.</p></div></section>
-    <section class="card explanation"><h2>How it works</h2><p><strong>Recursive date count:</strong> each available day is skipped or selected, moving ahead by the minimum gap.</p><code>D(t,r) = D(t+1,r) + D(t+g,r−1)</code><p><strong>Counting principle:</strong> template choices for each alternating contact position are multiplied, then multiplied by the date-pattern count.</p><code>N = D × P</code></section>
-    <footer>ReachFlow creates draft schedules only. It does not send messages, make calls, or store recipients.</footer>
-  </main><script src="app.js"></script>
+    <!-- FR-01 [F-M3-01]: title, problem description, scope boundary -->
+    <header>
+      <p class="eyebrow">DS2 · local planning tool</p>
+      <h1>ReachFlow</h1>
+      <p class="subtitle">Sales Outreach Cadence Generator</p>
+      <p class="problem">A salesperson wants to plan an exact number of contacts across a few numbered days, keeping a minimum gap between contacts and alternating Email and Call, starting with Email. ReachFlow counts every valid draft schedule exactly and shows a preview, so you can see how many cadences fit the rules before choosing one.</p>
+      <p class="scope"><strong>Scope:</strong> This runs locally and only produces draft schedules. It does not send messages, place calls or store recipients.</p>
+    </header>
+
+    <!-- FR-02 / FR-03 [F-M3-01, F-M3-02]: inputs, template editor, execute -->
+    <section class="card" aria-labelledby="input-heading">
+      <h2 id="input-heading">Define the search</h2>
+      <form id="cadence-form" novalidate>
+        <div class="grid">
+          <label for="horizon">Planning days <span class="range">0–7</span>
+            <input id="horizon" name="horizon" type="number" inputmode="numeric" min="0" max="7" step="1" value="3" aria-describedby="horizon-help" required>
+          </label>
+          <label for="contacts">Exact contacts <span class="range">0–days</span>
+            <input id="contacts" name="contacts" type="number" inputmode="numeric" min="0" max="7" step="1" value="2" aria-describedby="contacts-help" required>
+          </label>
+          <label for="gap">Minimum gap <span class="range">1–7</span>
+            <input id="gap" name="gap" type="number" inputmode="numeric" min="1" max="7" step="1" value="1" aria-describedby="gap-help" required>
+          </label>
+        </div>
+        <p class="hint" id="horizon-help">Days are numbered 1 to <i>t</i>.</p>
+        <p class="hint" id="contacts-help">Exactly <i>r</i> contacts are placed; every other day is a wait (W).</p>
+        <p class="hint" id="gap-help">Consecutive contacts are at least <i>g</i> days apart (<i>g</i> = 1 allows back-to-back days).</p>
+
+        <fieldset class="templates">
+          <legend>Templates <span class="range" id="template-count">0 of 4</span></legend>
+          <div class="template-head" aria-hidden="true"><span>ID</span><span>Channel</span><span>Preview text</span><span></span></div>
+          <div id="templates"></div>
+          <button id="add-template" type="button" class="secondary">+ Add template</button>
+          <p class="hint">Contact 1 uses an Email template, contact 2 a Call template, and so on, alternating. The ID <code>W</code> is reserved for waits.</p>
+        </fieldset>
+
+        <button class="primary" type="submit">Execute algorithm</button>
+      </form>
+    </section>
+
+    <!-- FR-04 / FR-05 / FR-06 [F-M3-03, F-M3-04]: results and states -->
+    <section class="card" aria-labelledby="result-heading">
+      <div class="section-heading">
+        <h2 id="result-heading">Result</h2>
+        <span id="status" class="badge" data-state="idle" role="status" aria-live="polite">Not run</span>
+      </div>
+      <div id="result" tabindex="-1"><p class="muted">Enter inputs and execute the algorithm.</p></div>
+    </section>
+
+    <section class="card explanation" aria-labelledby="explain-heading">
+      <h2 id="explain-heading">How it works</h2>
+      <p><strong>1. Recursive date count.</strong> <i>D(t, r)</i> counts the ways to place the remaining <i>r</i> contacts from day <i>t</i> on. Each day is either skipped (move to day <i>t</i> + 1) or used (the next contact can come no earlier than day <i>t</i> + <i>g</i>).</p>
+      <code>D(t, r) = D(t+1, r) + D(t+g, r−1)</code>
+      <p>Base cases: <i>D(t, 0) = 1</i> (every contact is placed), and <i>D(t, r) = 0</i> when fewer than <i>r</i> days remain.</p>
+      <p><strong>2. Counting principle.</strong> For a fixed date pattern, each contact position chooses independently from the templates of its required channel, so the choices multiply.</p>
+      <code>P = e × c × e × …  (one factor per contact)</code>
+      <code>N = D(1, r) × P</code>
+      <p>Here <i>e</i> and <i>c</i> are the numbers of Email and Call templates. The unrestricted comparison, (<i>k</i> + 1)<sup><i>t</i></sup>, puts any of the <i>k</i> templates or a wait on every day with no rules applied.</p>
+    </section>
+
+    <footer>ReachFlow creates draft schedules only. It does not send messages, make calls or store recipients.</footer>
+  </main>
+  <script src="app.js"></script>
 </body>
 </html>
