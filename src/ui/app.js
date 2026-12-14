@@ -1,21 +1,67 @@
+"use strict";
+
+const MAX_TEMPLATES = 4;
 const templateDefaults = [
   { id: "E1", channel: "Email", text: "A short helpful note" },
   { id: "E2", channel: "Email", text: "A useful follow-up" },
   { id: "C1", channel: "Call", text: "A planned call" },
 ];
-const templates = document.querySelector("#templates");
-const esc = (value) => String(value).replace(/[&<>\"]/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[char]));
+
+const $ = (selector) => document.querySelector(selector);
+const form = $("#cadence-form");
+const templates = $("#templates");
+const addButton = $("#add-template");
+let running = false;
+const statusEl = $("#status");
+const output = $("#result");
+
+const esc = (value) => String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+const fmt = (value) => Number(value).toLocaleString();
+const plural = (n, word) => `${fmt(n)} ${word}${n === 1 ? "" : "s"}`;
+
+// ---------- Template editor [F-M3-02] ----------
+
+function syncTemplateRows() {
+  const rows = [...templates.children];
+  rows.forEach((row, index) => {
+    const n = index + 1;
+    row.querySelector(".template-id").setAttribute("aria-label", `Template ${n} ID`);
+    row.querySelector("select").setAttribute("aria-label", `Template ${n} channel`);
+    row.querySelector(".template-text").setAttribute("aria-label", `Template ${n} preview text`);
+    row.querySelector(".remove").setAttribute("aria-label", `Remove template ${n}`);
+  });
+  $("#template-count").textContent = `${rows.length} of ${MAX_TEMPLATES}`;
+  addButton.disabled = rows.length >= MAX_TEMPLATES;
+  addButton.textContent = rows.length >= MAX_TEMPLATES ? "Template limit reached" : "+ Add template";
+}
 
 function addTemplate(template = { id: "", channel: "Email", text: "" }) {
-  if (templates.children.length >= 4) return;
+  if (templates.children.length >= MAX_TEMPLATES) return null;
   const row = document.createElement("div");
   row.className = "template-row";
-  row.innerHTML = `<input aria-label="Template ID" class="template-id" placeholder="ID" value="${esc(template.id)}"><select aria-label="Template channel"><option ${template.channel === "Email" ? "selected" : ""}>Email</option><option ${template.channel === "Call" ? "selected" : ""}>Call</option></select><input aria-label="Template preview text" class="template-text" placeholder="Preview text" value="${esc(template.text)}"><button type="button" aria-label="Remove template">×</button>`;
-  row.querySelector("button").addEventListener("click", () => row.remove());
+  row.innerHTML =
+    `<input class="template-id" placeholder="ID" autocomplete="off" value="${esc(template.id)}">` +
+    `<select><option${template.channel === "Email" ? " selected" : ""}>Email</option><option${template.channel === "Call" ? " selected" : ""}>Call</option></select>` +
+    `<input class="template-text" placeholder="Preview text" autocomplete="off" value="${esc(template.text)}">` +
+    `<button type="button" class="remove"><span aria-hidden="true">×</span></button>`;
+  row.querySelector(".remove").addEventListener("click", () => removeTemplate(row));
   templates.append(row);
+  syncTemplateRows();
+  return row;
 }
+
+function removeTemplate(row) {
+  // Keep keyboard focus in a sensible place instead of dropping it to <body>.
+  const next = row.nextElementSibling || row.previousElementSibling;
+  row.remove();
+  syncTemplateRows();
+  (next ? next.querySelector(".remove") : addButton).focus();
+}
+
 templateDefaults.forEach(addTemplate);
-document.querySelector("#add-template").addEventListener("click", () => addTemplate());
+addButton.addEventListener("click", () => addTemplate()?.querySelector(".template-id").focus());
+
+// ---------- Request ----------
 
 function readForm() {
   return {
@@ -25,7 +71,7 @@ function readForm() {
     templates: [...templates.children].map((row) => ({ id: row.querySelector(".template-id").value, channel: row.querySelector("select").value, text: row.querySelector(".template-text").value })),
   };
 }
-const fmt = (value) => Number(value).toLocaleString();
+// ---------- Rendering ----------
 
 function render(result) {
   const status = document.querySelector("#status");
