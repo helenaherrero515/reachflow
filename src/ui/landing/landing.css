@@ -1,0 +1,504 @@
+/* ReachFlow landing page, sky and glass style. Font: Geist, SIL OFL 1.1 (see assets/fonts). */
+@font-face { font-family: "Geist"; src: url("assets/fonts/geist-latin.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+
+:root {
+  --ink: #0b1b33;
+  --blue: #1f63e0;
+  --sun: #ffcf3f;
+  --mint: #2fd08a;
+  /* One sky runs down the whole page; every panel is frosted glass over it. */
+  --page: linear-gradient(180deg, #1559d6 0, #2470e8 900px, #3d87f0 1700px, #5598f3 52%, #3a83ee 78%, #1f63e0 100%);
+  --glass: linear-gradient(180deg, #ffffff33, #ffffff12);
+  --glass-strong: linear-gradient(180deg, #ffffff47, #ffffff1f);
+  --glass-line: #ffffff59;
+  --glass-shadow: inset 0 1px 0 #ffffff80, inset 0 0 0 1px #ffffff14, 0 30px 60px -30px #08245a80;
+  --glass-blur: blur(22px) saturate(1.5);
+  --text-soft: #ffffffcc;
+  --text-dim: #ffffff99;
+  --sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; background: #1f63e0; }
+html.lenis, html.lenis body { height: auto; }
+/* With Lenis running, native smooth scrolling must be off at all times, not only mid-scroll:
+   ScrollTrigger jumps the scroll position to measure on every refresh (resize, tab shown
+   again), and a smooth jump makes it measure mid-animation and place every pin wrongly. */
+html.lenis { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+body { margin: 0; background: var(--page); color: #fff; font-family: var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+img, svg { display: block; }
+:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; border-radius: 10px; }
+h1, h2, h3 { margin: 0; font-weight: 500; letter-spacing: -.04em; }
+em { font-style: normal; font-weight: 400; }
+/* Shared frosted-glass surface */
+.glass, .section-tag, .tour-tab[aria-selected="true"], .bento-card, .factor-chip, .formula, .product-glass {
+  background: var(--glass); border: 1px solid var(--glass-line); box-shadow: var(--glass-shadow);
+  backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+}
+
+/* Until landing.js has set up the intro, keep what it animates hidden (see index.html head). */
+.intro-pending :is(.nav-wrap, .hero, .product, .math-floaters) { visibility: hidden; }
+
+/* ---------- Glass nav ---------- */
+.nav-wrap { position: absolute; inset: 18px 0 auto; z-index: 20; display: flex; justify-content: center; padding: 0 16px; }
+.glass-nav {
+  display: flex; align-items: center; gap: clamp(14px, 3vw, 40px); padding: 7px 7px 7px 16px;
+  background: #ffffff26; border: 1px solid #ffffff59; border-radius: 999px;
+  backdrop-filter: blur(14px) saturate(1.3); -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  box-shadow: inset 0 1px 0 #ffffff40, 0 10px 30px -12px #0a2a6455;
+}
+.brand { display: flex; align-items: center; gap: 8px; color: #fff; text-decoration: none; font-weight: 600; font-size: 17px; letter-spacing: -.02em; }
+/* The mark is blue on transparent, so on the blue page it sits on a small white tile. */
+.brand img { width: 30px; height: 30px; padding: 3px; border-radius: 9px; background: #fff; box-shadow: 0 4px 12px -4px #0a2a6466; object-fit: contain; }
+.nav-links { display: flex; gap: clamp(14px, 2.4vw, 30px); }
+.nav-links a { color: #ffffffe6; text-decoration: none; font-size: 15px; font-weight: 500; transition: color .15s; }
+.nav-links a:hover { color: #fff; }
+.nav-cta { padding: 9px 16px; border-radius: 999px; background: #ffffff33; color: #fff; text-decoration: none; font-size: 15px; font-weight: 500; transition: background .15s; }
+.nav-cta:hover { background: #ffffff4d; }
+
+/* Corner shortcuts: shown once the nav has scrolled out of view (landing.js toggles .is-shown).
+   They sharpen in out of a blur, like the rest of the page. */
+.corner-bar { position: fixed; inset: 16px clamp(14px, 2.4vw, 32px) auto; z-index: 30; display: flex; justify-content: space-between; align-items: center; pointer-events: none; }
+.corner-pill {
+  pointer-events: auto;
+  opacity: 0; visibility: hidden; transform: translateY(-14px); filter: blur(8px);
+  transition: opacity .5s ease, transform .6s cubic-bezier(.2, .8, .2, 1), filter .5s ease, visibility 0s .6s,
+    translate .35s cubic-bezier(.34, 1.56, .64, 1), background .2s, box-shadow .3s;
+}
+.corner-bar.is-shown .corner-pill { opacity: 1; visibility: visible; transform: none; filter: none; transition-delay: 0s; }
+.corner-bar.is-shown .corner-cta { transition-delay: 0s, .06s, 0s, 0s, 0s, 0s, 0s; }
+
+/* Logo: the mark and the name on a frosted pill, so the name stays readable over the section
+   text that scrolls beneath it. On hover the mark tips and lifts, the name nudges over. */
+.corner-bar .brand {
+  gap: 10px; padding: 4px 16px 4px 4px; border-radius: 999px; text-shadow: 0 1px 12px #0a2a6455;
+  background: #2f7bff99; border: 1px solid #ffffff4d; box-shadow: inset 0 1px 0 #ffffff40, 0 10px 30px -12px #0a2a6455;
+  backdrop-filter: blur(14px) saturate(1.3); -webkit-backdrop-filter: blur(14px) saturate(1.3);
+}
+.corner-bar .brand img { transition: transform .45s cubic-bezier(.34, 1.56, .64, 1), box-shadow .3s; }
+.corner-bar .brand span { transition: transform .35s cubic-bezier(.34, 1.56, .64, 1); }
+.corner-bar .brand:hover img { transform: rotate(-10deg) scale(1.1); box-shadow: 0 10px 22px -8px #0a2a6499; }
+.corner-bar .brand:hover span { transform: translateX(3px); }
+
+/* Open planner: lifts, brightens, and an arrow slides out beside the label. */
+.corner-cta {
+  display: inline-flex; align-items: center; background: #2f7bff; border: 1px solid #ffffff66; font-weight: 600;
+  box-shadow: inset 0 1px 0 #ffffff40, 0 10px 30px -12px #0a2a6455;
+}
+.corner-cta::after {
+  content: "→"; display: inline-block; max-width: 0; margin-left: 0; opacity: 0; overflow: hidden; transform: translateX(-6px);
+  transition: max-width .35s cubic-bezier(.2, .8, .2, 1), margin-left .35s cubic-bezier(.2, .8, .2, 1), opacity .25s, transform .35s cubic-bezier(.34, 1.56, .64, 1);
+}
+.corner-cta:hover { background: #4a8cff; translate: 0 -2px; box-shadow: inset 0 1px 0 #ffffff59, 0 14px 30px -10px #0a2a64aa; }
+.corner-cta:hover::after { max-width: 1.2em; margin-left: 6px; opacity: 1; transform: none; }
+.corner-cta:active { translate: 0 0; }
+@media (prefers-reduced-motion: reduce) {
+  .corner-pill { transform: none; filter: none; }
+  .corner-bar .brand:hover img, .corner-bar .brand:hover span { transform: none; }
+  .corner-cta:hover { translate: none; }
+}
+
+/* ---------- Sky ---------- */
+.sky { position: relative; overflow: hidden; color: #fff; isolation: isolate; }
+/* One fixed grain layer for the whole page, under the content, so no section edge shows */
+body { isolation: isolate; }
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .22; mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+/* Floating math replaces the cloud artwork. Equations stay behind the content and fade with scroll. */
+.math-floaters { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; user-select: none; }
+.math-equation { position: absolute; color: #fff; font: 500 clamp(13px, 1.25vw, 17px)/1.4 var(--mono, ui-monospace, monospace); letter-spacing: -.035em; opacity: .28; text-shadow: 0 2px 18px #063a9b55; white-space: nowrap; animation: math-drift 9s ease-in-out infinite alternate; }
+.eq-a { top: 24%; left: 4%; }
+.eq-b { top: 38%; right: 7%; animation-delay: -2s; }
+.eq-c { top: 57%; left: 9%; animation-delay: -4s; }
+.eq-d { top: 72%; right: 5%; animation-delay: -1s; }
+.eq-e { top: 84%; left: 20%; animation-delay: -5s; }
+.eq-f { top: 16%; right: 19%; animation-delay: -3s; }
+@keyframes math-drift { from { transform: translate3d(0, 8px, 0); } to { transform: translate3d(0, -10px, 0); } }
+
+.hero { position: relative; z-index: 4; display: grid; justify-items: center; text-align: center; padding: 170px 24px 0; max-width: 1100px; margin: 0 auto; }
+h1 { font-size: clamp(42px, 6vw, 84px); line-height: 1.04; letter-spacing: -.04em; text-shadow: 0 2px 30px #0a3a9a30; }
+h1 em { font-weight: 400; }
+h1 .line { display: block; overflow: hidden; padding: 0 .06em .1em; margin-bottom: -.1em; }
+h1 .line-in { display: inline-block; will-change: transform; }
+
+.hero-sub { margin: 22px 0 28px; font-size: clamp(16px, 1.3vw, 18px); line-height: 1.45; color: #ffffffe0; text-wrap: balance; }
+.cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.btn-white, .btn-blue {
+  display: inline-flex; align-items: center; padding: 11px 20px; border-radius: 10px;
+  font-size: 15px; font-weight: 500; letter-spacing: -.01em; text-decoration: none;
+  transition: transform .16s var(--ease-out), background .15s;
+}
+.btn-white { background: #fff; color: var(--ink); box-shadow: 0 10px 24px -12px #0a2a6466; }
+.btn-blue { background: var(--glass-strong); color: #fff; border: 1px solid var(--glass-line); box-shadow: var(--glass-shadow); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); }
+.btn-white:hover, .btn-blue:hover { transform: translateY(-1px); }
+.btn-blue:hover { background: #ffffff40; }
+.btn-white:active, .btn-blue:active { transform: scale(.97); }
+
+/* The result window: glass, holding a real result drawn in HTML, inside counter rings */
+.product { position: relative; z-index: 2; width: min(1040px, 92vw); margin: 64px auto 0; padding-bottom: clamp(170px, 24vw, 360px); }
+
+.rings {
+  /* centred with margins rather than a transform, so GSAP can scale it freely */
+  --rs: clamp(640px, 92vw, 1240px);
+  position: absolute; z-index: -1; left: 50%; top: calc(50% - clamp(75px, 10vw, 150px)); width: var(--rs); height: var(--rs);
+  margin: calc(var(--rs) / -2) 0 0 calc(var(--rs) / -2); pointer-events: none;
+  /* rings fade out towards their edge, so the section never cuts them off, and fade out
+     at the top, so they stay clear of the headline */
+  --ring-mask: radial-gradient(closest-side, #000 72%, transparent 100%), linear-gradient(180deg, transparent 12%, #000 42%);
+  -webkit-mask-image: var(--ring-mask); -webkit-mask-composite: source-in;
+  mask-image: var(--ring-mask); mask-composite: intersect;
+}
+.ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.ring-ticks circle { fill: none; stroke: #ffffff40; stroke-width: 1.5; }
+.ring-ticks line { stroke: #ffffff59; stroke-width: 2; stroke-linecap: round; }
+.ring-ticks line.major { stroke: #ffffffcc; stroke-width: 3; }
+.ring-text path { fill: none; }
+.ring-text text { fill: #ffffff8c; font-family: var(--sans); font-size: 15px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; }
+.ring-progress .track { fill: none; stroke: #ffffff26; stroke-width: 2; }
+.ring-progress .arc { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 128; stroke-dashoffset: 96; filter: drop-shadow(0 0 6px #ffffffaa); }
+.ring-progress .days circle { fill: var(--sun); stroke: #ffffff; stroke-width: 2; }
+.ring-ticks, .ring-text { will-change: transform; }
+.ring-ticks { animation: spin 160s linear infinite; }
+.ring-text { animation: spin 240s linear infinite reverse; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.product-glass { padding: 8px; border-radius: 26px; background: var(--glass-strong); }
+.product-bar { display: flex; align-items: center; gap: 7px; height: 34px; padding: 0 10px; }
+.product-bar i { width: 11px; height: 11px; border-radius: 50%; background: #ff6159; }
+.product-bar i:nth-child(2) { background: #ffbd2e; }
+.product-bar i:nth-child(3) { background: #28c941; }
+.product-bar span { margin: 0 auto; padding: 3px 14px; border-radius: 999px; background: #ffffff26; border: 1px solid #ffffff33; color: var(--text-soft); font-size: 12px; font-weight: 500; transform: translateX(-24px); }
+
+.app { display: grid; gap: 12px; padding: 14px; border-radius: 18px; background: #0b2a6a2e; border: 1px solid #ffffff26; text-align: left; }
+.app-label { display: block; margin-bottom: 10px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--text-dim); }
+.app-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.stat, .app-block { padding: 16px 18px; border-radius: 14px; background: #ffffff1a; border: 1px solid #ffffff2e; box-shadow: inset 0 1px 0 #ffffff33; }
+.stat small { display: block; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--text-dim); }
+.stat b { display: block; margin-top: 6px; font-size: clamp(30px, 3.4vw, 46px); line-height: 1; font-weight: 600; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.stat.is-key { background: #fff; border-color: #fff; color: var(--ink); }
+.stat.is-key small { color: #6a7a92; }
+.stat.is-key b { color: var(--blue); }
+.app-mid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 12px; }
+.chips { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.chip { display: grid; gap: 2px; padding: 8px 6px; border-radius: 10px; background: #ffffff1f; border: 1px solid #ffffff2e; text-align: center; }
+.chip small { font-size: 11px; color: var(--text-soft); }
+.chip b { font-size: 22px; font-weight: 600; line-height: 1.1; }
+.app-math p { margin: 0 0 6px; font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.app-math p:last-child { margin: 0; }
+.app-math strong { color: var(--sun); font-weight: 600; }
+.app-math .dim { color: var(--text-dim); font-size: 13px; }
+.sched-head, .sched-row { display: grid; grid-template-columns: 30px repeat(7, 1fr); gap: 6px; align-items: center; }
+.sched-head { margin-bottom: 6px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--text-dim); text-align: center; }
+.sched-row + .sched-row { margin-top: 6px; }
+.sched-n { font-size: 12px; color: var(--text-dim); font-variant-numeric: tabular-nums; }
+.pill { padding: 7px 0; border-radius: 8px; background: #ffffffe6; color: var(--blue); font-size: 14px; font-weight: 600; text-align: center; }
+.pill.is-call { background: #ffcf3fe6; color: #3d2c00; }
+
+/* Soft colour fields behind the glass, so the frost has something to blur */
+.tour-section, .how { position: relative; isolation: isolate; }
+/* the fields overhang their section so their soft edges never meet a section border */
+.tour-section::before, .how::before { content: ""; position: absolute; inset: -240px 0; z-index: -1; pointer-events: none; }
+.tour-section::before { background: radial-gradient(38% 34% at 12% 30%, #7fd3ff66, transparent 70%), radial-gradient(30% 30% at 90% 70%, #a5e4ff4d, transparent 70%), radial-gradient(40% 40% at 60% 78%, #2fd08a24, transparent 70%); }
+.how::before { background: radial-gradient(34% 30% at 85% 26%, #7fd3ff59, transparent 70%), radial-gradient(36% 34% at 8% 70%, #1d47c859, transparent 70%), radial-gradient(30% 28% at 60% 74%, #9fdcff40, transparent 70%); }
+
+/* ---------- Shared section heads ---------- */
+.section-tag { margin: 0 0 16px; padding: 6px 14px; border-radius: 999px; color: #fff; font-size: 13px; font-weight: 600; }
+.tour-section h2, .how h2 { font-size: clamp(36px, 4.6vw, 64px); line-height: 1; text-align: center; }
+h2 em, h3 em { color: #ffffffa6; }
+
+/* ---------- Tour: copy on the left, a CSS 3D laptop on the right ---------- */
+.tour-section { display: grid; align-content: center; min-height: 100svh; padding: 48px clamp(20px, 5vw, 72px); overflow-x: clip; }
+.tour-grid { display: grid; grid-template-columns: minmax(300px, .78fr) 1.22fr; align-items: center; gap: clamp(24px, 4vw, 64px); width: min(1240px, 100%); margin: 0 auto; }
+.tour-copy { display: grid; justify-items: start; }
+.tour-section h2 { text-align: left; }
+.tour-intro { margin: 14px 0 0; max-width: 34ch; color: var(--text-soft); font-size: 17px; line-height: 1.45; }
+
+.tour-steps { position: relative; display: grid; gap: 4px; width: 100%; margin-top: 26px; padding-left: 22px; }
+.tour-progress { position: absolute; left: 0; top: 10px; bottom: 10px; width: 3px; border-radius: 3px; background: #ffffff33; overflow: hidden; }
+.tour-progress span { display: block; width: 100%; height: 100%; background: #fff; transform-origin: top; transform: scaleY(.2); transition: transform .5s var(--ease-out); }
+.tour-tab {
+  display: grid; grid-template-columns: 36px 1fr; align-items: baseline; padding: 12px 18px; border-radius: 18px; border: 1px solid transparent;
+  background: none; color: var(--text-dim); font: inherit; text-align: left; cursor: pointer; transition: color .2s, background .2s;
+}
+.tour-tab:hover { color: #fff; }
+.tour-tab[aria-selected="true"] { color: #fff; }
+.step-n { font-size: 13px; font-weight: 600; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
+.step-title { font-size: clamp(20px, 1.8vw, 26px); font-weight: 500; letter-spacing: -.02em; }
+.step-desc { grid-column: 2; display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden; transition: grid-template-rows .45s var(--ease-out), opacity .3s, visibility .3s; }
+.step-desc > span { overflow: hidden; color: var(--text-soft); font-size: 16px; line-height: 1.45; }
+.tour-tab[aria-selected="true"] .step-desc { grid-template-rows: 1fr; opacity: 1; visibility: visible; }
+.tour-tab[aria-selected="true"] .step-desc > span { padding-top: 6px; }
+
+/* The laptop. Sizes are in em of --w / 100, so the whole model scales together.
+   GSAP drives the pose through the custom properties; these defaults are the resting, open pose. */
+.tour-stage { display: grid; place-items: center; }
+.laptop {
+  --w: clamp(300px, 38vw, 600px); --rx: -14; --ry: -14; --lid: 10; --lift: 0;
+  /* Brushed metal: noise stretched along x reads as fine horizontal grain. */
+  --brushed: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .9' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E") 0 0 / 40em 40em;
+  font-size: calc(var(--w) / 100); width: 100em; margin: 9em 0 22em; perspective: 260em; perspective-origin: 50% 20%;
+}
+.laptop-body {
+  position: relative; width: 100em; height: 70.4em; transform-style: preserve-3d; transform-origin: 50% 100% 34em;
+  transform: translateY(calc(var(--lift) * 1em)) rotateX(calc(var(--rx) * 1deg)) rotateY(calc(var(--ry) * 1deg));
+}
+.lid { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 50% 100%; transform: rotateX(calc(var(--lid) * 1deg)); }
+.lid-front, .lid-back { position: absolute; inset: 0; border-radius: 2.6em 2.6em .9em .9em; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+/* Bezel: black glass inside a machined aluminium rim (a gradient border reads as a chamfer). */
+.lid-front {
+  padding: 2.2em 2em 2.4em; border: .45em solid transparent;
+  background:
+    linear-gradient(180deg, #171a20, #0a0b0e 60%, #0d0f13) padding-box,
+    linear-gradient(150deg, #f6f8fa 0%, #a7b0bc 20%, #e8ecf0 46%, #8e98a5 76%, #d2d8de 100%) border-box;
+  box-shadow: inset 0 0 0 .16em #000, inset 0 0 .5em .16em #ffffff0d;
+}
+/* A glare across the glass that slides as the laptop turns (--ry). */
+.lid-front::after {
+  content: ""; position: absolute; inset: 0; border-radius: 2.2em 2.2em .5em .5em; pointer-events: none;
+  background:
+    linear-gradient(105deg, transparent 36%, #ffffff1f 46%, #ffffff0a 52%, transparent 61%) no-repeat calc(50% - var(--ry) * 2.4%) 0 / 300% 100%,
+    linear-gradient(180deg, #ffffff0d, transparent 30%);
+}
+/* Lid back: brushed aluminium with a soft highlight that follows the turn. */
+.lid-back {
+  transform: rotateY(180deg);
+  background:
+    radial-gradient(90% 70% at calc(32% - var(--ry) * 1%) 12%, #ffffffa6, transparent 60%),
+    var(--brushed),
+    linear-gradient(155deg, #eef1f5 0%, #d3d9e1 45%, #bcc4ce 100%);
+  box-shadow: inset 0 0 0 .3em #aab3be, inset 0 0 0 .5em #eef1f4, inset 0 0 1.4em .5em #8c96a333;
+}
+.camera { position: absolute; left: 50%; top: .75em; width: .8em; height: .8em; margin-left: -.4em; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #4a5a74 0 .12em, #1a2029 .25em); box-shadow: 0 0 0 .14em #11151b; }
+.tour-screen { position: relative; aspect-ratio: 876 / 600; border-radius: .6em; overflow: hidden; background: #f6f8fc; box-shadow: 0 0 0 .12em #000; }
+.tour-screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .42s cubic-bezier(.22, 1, .36, 1); }
+.tour-screen img.is-active { opacity: 1; }
+/* The live planner (tour-demo.js): a 1280 × 877 viewport scaled into the screen. */
+.screen-ui { position: absolute; left: 0; top: 0; width: 1280px; height: 877px; transform-origin: 0 0; opacity: 0; transition: opacity .6s; }
+.screen-ui iframe { display: block; width: 100%; height: 100%; border: 0; background: #f6f8fc; }
+.tour-screen.is-live .screen-ui { opacity: 1; }
+.tour-screen.is-live.is-cutting .screen-ui { opacity: 0; transition-duration: .2s; }
+.tour-screen.is-live img.is-active { opacity: 0; }
+.demo-cursor { position: absolute; left: 0; top: 0; width: 26px; height: 26px; margin: -3px 0 0 -5px; transform-origin: 5px 3px; pointer-events: none; opacity: 0; }
+.demo-cursor svg { display: block; width: 100%; height: 100%; fill: #0b1b33; stroke: #fff; stroke-width: 1.5; stroke-linejoin: round; filter: drop-shadow(0 2px 2px #0b1b3359); transform-origin: 20% 12%; transition: transform .12s; }
+.demo-cursor::before { content: ""; position: absolute; left: -10px; top: -12px; width: 30px; height: 30px; border-radius: 50%; background: #1f63e038; box-shadow: 0 0 0 2px #1f63e04d; transform: scale(.2); opacity: 0; transition: transform .45s var(--ease-out), opacity .45s; }
+.demo-cursor.is-down svg { transform: scale(.84); }
+.demo-cursor.is-down::before { transform: scale(1); opacity: 1; transition-duration: .14s; }
+
+.base { position: absolute; left: 0; top: 100%; width: 100em; height: 68em; transform-style: preserve-3d; transform-origin: 50% 0; transform: rotateX(90deg); }
+.base::before { content: ""; position: absolute; inset: 2em -3em -6em; border-radius: 6em; background: #061a45; opacity: .45; filter: blur(3em); transform: translateZ(-2.6em); }
+/* Deck: brushed aluminium, a chamfered rim, and a faint glow from the screen near the hinge. */
+.deck {
+  position: absolute; inset: 0; border-radius: 1em 1em 3.2em 3.2em;
+  background:
+    radial-gradient(60% 34% at 50% 0, #cfe0ff59, transparent 70%),
+    radial-gradient(80% 60% at calc(40% - var(--ry) * 1.2%) 70%, #ffffff8c, transparent 70%),
+    var(--brushed),
+    linear-gradient(180deg, #aeb6c1 0, #d9dee5 3em, #eef1f5 50%, #e0e5eb 100%);
+  box-shadow: inset 0 0 0 .22em #bfc6cf, inset 0 0 0 .42em #f7f9fb, inset 0 -1.2em 2em -1em #8c96a340;
+}
+.hinge { position: absolute; left: 50%; top: 0; width: 74em; height: 2.4em; margin-left: -37em; border-radius: 0 0 1.2em 1.2em; background: linear-gradient(180deg, #14171b 0, #3b424c 45%, #1d2126 100%); box-shadow: 0 .15em .3em #0000002e; }
+.keyboard {
+  position: absolute; left: 50%; top: 6em; width: 76em; height: 31em; margin-left: -38em; border-radius: 1.2em;
+  background: url("assets/keyboard.svg") center / 96% 92% no-repeat, linear-gradient(180deg, #b3bbc6, #c4cbd4);
+  box-shadow: inset 0 .3em .6em #00000040, inset 0 -.12em .2em #ffffffa0, 0 .12em 0 #ffffffc0;
+}
+.speaker { position: absolute; top: 6.4em; width: 6.4em; height: 30.2em; border-radius: .8em; background: radial-gradient(circle, #6b7482 .2em, transparent .27em) 0 0 / 1em 1em; opacity: .55; }
+.speaker.is-left { left: 4.4em; }
+.speaker.is-right { right: 4.4em; }
+.trackpad {
+  position: absolute; left: 50%; top: 41.6em; width: 40em; height: 22em; margin-left: -20em; border-radius: 1.4em;
+  background: radial-gradient(120% 90% at 30% 0, #ffffffb3, transparent 60%), linear-gradient(170deg, #eef1f5, #d9dee5);
+  box-shadow: inset 0 0 0 .14em #bcc3cc, inset 0 .25em .3em #ffffffb0, inset 0 -.3em .5em #0b1b3312;
+}
+.front-edge { position: absolute; left: 0; top: 100%; width: 100em; height: 2.2em; transform-origin: 50% 0; transform: rotateX(-90deg); border-radius: 0 0 3em 3em; background: linear-gradient(180deg, #eef1f4 0, #c8ced6 22%, #949daa 100%); box-shadow: inset 0 .1em 0 #fff; }
+.front-edge span { position: absolute; left: 50%; top: 0; width: 14em; height: .9em; margin-left: -7em; border-radius: 0 0 1em 1em; background: linear-gradient(180deg, #7b8492, #a3abb7); }
+/* Side edges give the base its thickness when the laptop turns. */
+.side-edge { position: absolute; top: 1em; width: 2.2em; height: calc(100% - 4.2em); transform-origin: 0 0; transform: rotateY(90deg); background: linear-gradient(270deg, #dfe3e8, #9aa3af); }
+.side-edge.is-left { left: 0; }
+.side-edge.is-right { left: 100%; }
+
+/* ---------- Bento ---------- */
+.how { display: grid; justify-items: center; padding: 20px clamp(20px, 5vw, 72px) 120px; }
+.how-grid { width: min(1180px, 100%); margin-top: 44px; }
+/* Without the scroll deck (phones, reduced motion, no script) the cards are a plain grid. */
+.card-deck { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.wheel { display: none; }
+.bento-card { display: grid; align-content: start; gap: 12px; padding: clamp(24px, 3vw, 40px); border-radius: 30px; }
+.bento-card h3 { font-size: clamp(28px, 2.6vw, 38px); line-height: 1.05; }
+.bento-card p { margin: 0; max-width: 40ch; color: var(--text-soft); font-size: 17px; line-height: 1.45; }
+.tree { width: 100%; max-width: 560px; height: auto; margin: 18px auto 0; }
+.tree-edges path { fill: none; stroke: #ffffff73; stroke-width: 5; stroke-linecap: round; }
+.tree text { font-family: var(--sans); text-anchor: middle; }
+.tree-edge-label rect { fill: #ffffff1f; stroke: #ffffff4d; stroke-width: 1; }
+.tree-edge-label text { font-size: 14px; font-weight: 600; fill: #fff; }
+.tree-node rect { fill: #ffffff26; stroke: #ffffff80; stroke-width: 2; }
+.tree-node text { font-size: 17px; font-weight: 600; fill: #fff; }
+.tree-leaf rect { fill: #fff; }
+.tree-leaf text { font-size: 17px; font-weight: 600; fill: var(--blue); }
+.tree-sum { font-size: 28px; font-weight: 600; letter-spacing: -.02em; fill: #fff; }
+
+.factors { display: grid; justify-items: center; gap: 18px; margin-top: 14px; }
+.factor-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.factor-chip { display: grid; gap: 2px; min-width: 104px; padding: 12px 16px; border-radius: 18px; }
+.factor-chip small { font-size: 11px; font-weight: 600; color: var(--text-dim); text-transform: uppercase; letter-spacing: .06em; }
+.factor-chip span { font-weight: 600; font-size: 16px; }
+.factor-chip b { font-size: 46px; line-height: 1; font-weight: 600; letter-spacing: -.04em; color: #fff; }
+.factor-chip.is-total { background: #fff; border-color: #fff; color: var(--ink); }
+.factor-chip.is-total small { color: #6a7a92; }
+.factor-chip.is-total b { color: var(--blue); }
+.op { font-size: 34px; font-weight: 400; color: #ffffffa6; }
+.factor-formula { margin: 0; font-size: clamp(20px, 2vw, 26px); font-weight: 500; letter-spacing: -.02em; }
+.factor-formula strong { font-weight: 600; color: var(--sun); }
+/* Lists every one: the six cadences of the worked example */
+.cadences { margin-top: 14px; }
+.cadence-head, .cadence-list li { display: grid; grid-template-columns: 30px repeat(3, 1fr); gap: 8px; align-items: center; }
+.cadence-head { margin-bottom: 8px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--text-dim); text-align: center; }
+.cadence-list { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; }
+.pill.is-wait { background: transparent; color: var(--text-dim); box-shadow: inset 0 0 0 1px #ffffff59; }
+
+/* ---------- Scroll deck (desktop with motion; the script adds .is-deck) ----------
+   The section pins; a wheel of step names turns on the left while the matching card
+   is dealt on top of the deck on the right. */
+/* The pinned frame must fit one screen, so the heading, wheel and card sit centred in it. */
+.how.is-deck { height: 100svh; min-height: 560px; padding-top: 28px; padding-bottom: 28px; align-content: center; overflow-x: clip; }
+.is-deck .section-tag { margin-bottom: 10px; }
+.is-deck > h2 { font-size: clamp(32px, 3.6vw, 52px); }
+.is-deck .how-grid { display: grid; grid-template-columns: .85fr 1.15fr; align-items: center; gap: 40px; margin-top: 22px; }
+.is-deck .wheel { --wr: 560px; display: block; position: relative; height: min(560px, 64svh); }
+.is-deck .wheel ol { margin: 0; padding: 0; list-style: none; }
+.is-deck .wheel li {
+  position: absolute; left: calc(44px - var(--wr)); top: 50%; margin-top: -.6em; white-space: nowrap; transform-origin: 0 50%;
+  font-size: clamp(34px, 3.8vw, 58px); font-weight: 500; letter-spacing: -.035em; line-height: 1.2; color: #fff; will-change: transform, opacity, filter;
+}
+.wheel-mark { position: absolute; left: 4px; top: 50%; width: 16px; height: 16px; margin-top: -8px; background: var(--sun); transform: rotate(45deg); border-radius: 3px; box-shadow: 0 0 18px #ffcf3f99; }
+.is-deck .card-deck { position: relative; isolation: isolate; display: grid; grid-template-columns: 1fr; gap: 0; }
+.is-deck .deck-card { grid-area: 1 / 1; min-height: min(520px, 60svh); align-content: center; padding: clamp(22px, 2.4vw, 34px) clamp(24px, 3vw, 40px); }
+.is-deck .card-deck::before, .is-deck .card-deck::after { content: ""; grid-area: 1 / 1; z-index: -1; border-radius: 30px; background: var(--glass); border: 1px solid var(--glass-line); }
+.is-deck .card-deck::before { transform: translate(14px, 12px) rotate(2.5deg); opacity: .55; }
+.is-deck .card-deck::after { transform: translate(26px, 22px) rotate(5deg); opacity: .3; }
+/* the tree is sized by the space left on screen, not by the card's width */
+.is-deck .tree { width: auto; max-width: 100%; height: clamp(220px, calc(100svh - 470px), 400px); margin-top: 8px; }
+
+.tray { width: min(320px, 82%); height: auto; margin: 6px auto 0; }
+.safe-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 8px 0 0; padding: 0; list-style: none; }
+.safe-facts li { display: grid; gap: 2px; padding: 12px 14px; border-radius: 14px; background: #ffffff1a; border: 1px solid #ffffff2e; box-shadow: inset 0 1px 0 #ffffff33; }
+.safe-facts b { font-size: 22px; font-weight: 600; letter-spacing: -.02em; line-height: 1.1; }
+.safe-facts li:first-child b { color: var(--sun); }
+.safe-facts span { font-size: 13px; color: var(--text-soft); }
+
+/* ---------- Closing sky band ---------- */
+.sky-band { background: none; }
+.band { position: relative; z-index: 4; display: grid; justify-items: center; gap: 30px; padding: 170px 24px 110px; text-align: center; }
+.band h2 { font-size: clamp(44px, 6.4vw, 92px); line-height: 1; text-shadow: 0 2px 30px #0a3a9a30; }
+.band h2 em { color: #fff; }
+/* Closing heading: a slow light sweeps through the letters (white, sky, sun, mint, white).
+   The glow is a drop-shadow on the span, because text-shadow would paint over clipped text. */
+.band h2:has(.shine) { text-shadow: none; }
+.shine {
+  background: linear-gradient(100deg, #fff 0%, #fff 30%, #bfe0ff 40%, #ffe27a 50%, #a8f3d6 60%, #fff 70%, #fff 100%) 0 0 / 250% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 2px 24px #0a3a9a40);
+  animation: shine-pan 6s linear infinite;
+}
+.shine em { color: transparent; }
+@keyframes shine-pan { from { background-position: 100% 0; } to { background-position: -150% 0; } }
+@media (prefers-reduced-motion: reduce) { .shine { animation: none; background-position: 0 0; } }
+
+/* Closing button: it leans toward the cursor (magnetic), the label leans a bit further,
+   and a soft light follows the pointer inside it. landing.js sets --mx/--my and --px/--py. */
+.btn-magnet {
+  position: relative; overflow: hidden; isolation: isolate;
+  translate: var(--mx, 0px) var(--my, 0px);
+  transition: transform .16s var(--ease-out), background .15s, translate .6s cubic-bezier(.34, 1.56, .64, 1), box-shadow .3s;
+}
+.btn-magnet > span { display: inline-block; translate: calc(var(--mx, 0px) * .2) calc(var(--my, 0px) * .2); transition: translate .6s cubic-bezier(.34, 1.56, .64, 1); }
+.btn-magnet::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(120px circle at var(--px, 50%) var(--py, 50%), #cfe3ff 0%, #ffffff00 70%);
+}
+.btn-magnet.is-near { transition-duration: .16s, .15s, .18s, .3s; box-shadow: 0 16px 32px -14px #0a2a6488; }
+.btn-magnet.is-near > span { transition-duration: .18s; }
+.btn-magnet.is-near::before { opacity: 1; }
+.formula-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+.formula { margin: 0; min-width: 250px; padding: 24px 32px 22px; border-radius: 20px; }
+.formula blockquote { margin: 0; font-size: clamp(32px, 3.4vw, 48px); font-weight: 500; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.formula figcaption { margin-top: 8px; font-size: 13px; font-weight: 500; letter-spacing: .01em; color: #ffffffd9; }
+
+/* ---------- Footer ---------- */
+footer { position: relative; padding: 34px clamp(20px, 5vw, 72px) 40px; color: #ffffffcc; font-size: 15px; }
+footer .wrap { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 18px 28px; max-width: 1180px; margin: 0 auto; padding-top: 26px; border-top: 1px solid #ffffff33; }
+footer .links { display: flex; gap: 22px; justify-self: center; }
+footer a { color: #ffffffcc; text-decoration: none; font-weight: 500; }
+footer a:hover { color: #fff; }
+.brand-dark img { width: 26px; height: 26px; padding: 2px; border-radius: 8px; }
+.fine { margin: 0; justify-self: end; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .tour-grid { grid-template-columns: 1fr; }
+  .laptop { --w: min(72vw, 520px); --ry: 0; margin: 12em 0 20em; }
+  .card-deck { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .nav-links { display: none; }
+  .glass-nav { gap: 18px; }
+  .hero { padding-top: 130px; }
+  .math-equation { font-size: 12px; opacity: .2; }
+  .eq-a { left: -42%; top: 22%; }
+  .eq-b { right: -18%; top: 42%; }
+  .eq-c { left: -6%; top: 62%; }
+  .eq-d { right: -24%; top: 78%; }
+  .eq-e, .eq-f { display: none; }
+  .product { margin-top: 56px; }
+  .ring-text text { font-size: 20px; }
+  .rings { --rs: 860px; }
+  .product { padding-bottom: 80px; }
+  .app { padding: 10px; gap: 8px; }
+  .app-stats { gap: 6px; }
+  .stat, .app-block { padding: 10px 10px; border-radius: 12px; }
+  .stat small { font-size: 9px; letter-spacing: .04em; }
+  .app-mid { grid-template-columns: 1fr; gap: 8px; }
+  .chips { gap: 4px; }
+  .chip { padding: 5px 2px; }
+  .chip small { font-size: 9px; }
+  .chip b { font-size: 16px; }
+  .app-math p { font-size: 13px; }
+  .sched-head, .sched-row { grid-template-columns: 18px repeat(7, 1fr); gap: 3px; }
+  .sched-head { font-size: 0; }
+  .sched-head span::after { content: attr(data-short); font-size: 9px; }
+  .pill { padding: 5px 0; font-size: 11px; border-radius: 6px; }
+  .sched-n { font-size: 10px; }
+  footer .wrap { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .fine { justify-self: center; }
+}
+@media (max-width: 420px) {
+  .tour-tab { padding: 10px 12px; }
+  .factor-row { gap: 6px; flex-wrap: nowrap; }
+  .factor-chip { min-width: 0; padding: 9px 11px; }
+  .factor-chip b { font-size: 34px; }
+  .op { font-size: 28px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .tour-screen img, .btn-white, .btn-blue { transition: none; }
+  .ring-ticks, .ring-text { animation: none; }
+}
+
+/* ---------- Page transition (landing <-> planner) ----------
+   Same-origin navigations cross-fade through a soft blur (CSS View Transitions; browsers
+   without support simply navigate). The same block is in landing/landing.css and styles.css. */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: rf-page-out .32s cubic-bezier(.4, 0, 1, 1) both; }
+::view-transition-new(root) { animation: rf-page-in .55s .08s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes rf-page-out { to { opacity: 0; filter: blur(12px); transform: scale(.98); } }
+@keyframes rf-page-in { from { opacity: 0; filter: blur(12px); transform: scale(1.02); } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .15s; animation-delay: 0s; }
+  @keyframes rf-page-out { to { opacity: 0; } }
+  @keyframes rf-page-in { from { opacity: 0; } }
+}
