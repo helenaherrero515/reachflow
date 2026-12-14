@@ -40,8 +40,8 @@ The script starts the real backend (`src/application/server.py` on port 3123), r
 | UI-07 | FR-06 | With no Call template, **Zero schedules** names contact 2 as the position missing a Call template | Pass |
 | UI-08 | FR-04 FR-07 | A blank day count and a gap of 9 list the backend errors under the field labels people see, set `aria-invalid` on exactly those two fields and move focus to the error summary | Pass |
 | UI-09 | FR-04 FR-07 | A reserved `W`, a duplicate ID and blank preview text are each listed as "Template n …" and the matching template fields are marked `aria-invalid` | Pass |
-| UI-10 | FR-07 | All 17 controls have accessible names, and the status badge is a `role="status"` polite live region | Pass |
-| UI-11 | FR-07 | Tab order matches the visual order: days, contacts, gap, then each template's ID, channel, text and remove button, then Add template and Execute | Pass |
+| UI-10 | FR-07 | Every control has an accessible name, and the status is a `role="status"` polite live region | Pass |
+| UI-11 | FR-07 | Tab order matches the visual order: New cadence and About ReachFlow in the sidebar, then days, contacts, gap, each template's ID, channel, text and remove button, then Add template and Generate schedules (the Execute action) | Pass |
 | UI-12 | FR-03 FR-07 | Pressing Enter in a number field submits the form | Pass |
 | UI-13 | FR-02 FR-07 | Template limit of 4 is enforced (the Add button is disabled). After adding a row, focus goes to the new row; after removing one, focus goes to a neighbour or back to Add | Pass |
 | UI-14 | FR-06 | When the backend is stopped, the UI shows **Backend unavailable** with the command to start it | Pass |
