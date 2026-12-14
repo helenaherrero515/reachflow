@@ -63,14 +63,25 @@ addButton.addEventListener("click", () => addTemplate()?.querySelector(".templat
 
 // ---------- Request ----------
 
+function readNumber(id) {
+  const raw = $(`#${id}`).value.trim();
+  // Send null for blank fields so the backend reports them instead of treating them as 0.
+  return raw === "" ? null : Number(raw);
+}
+
 function readForm() {
   return {
-    horizon: Number(document.querySelector("#horizon").value),
-    contacts: Number(document.querySelector("#contacts").value),
-    gap: Number(document.querySelector("#gap").value),
-    templates: [...templates.children].map((row) => ({ id: row.querySelector(".template-id").value, channel: row.querySelector("select").value, text: row.querySelector(".template-text").value })),
+    horizon: readNumber("horizon"),
+    contacts: readNumber("contacts"),
+    gap: readNumber("gap"),
+    templates: [...templates.children].map((row) => ({
+      id: row.querySelector(".template-id").value,
+      channel: row.querySelector("select").value,
+      text: row.querySelector(".template-text").value,
+    })),
   };
 }
+
 // ---------- Rendering ----------
 
 function render(result) {
