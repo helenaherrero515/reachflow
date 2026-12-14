@@ -4,72 +4,174 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ReachFlow</title>
+  <link rel="icon" href="landing/assets/logo-mark.png" type="image/png">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main>
-    <!-- FR-01 [F-M3-01]: title, problem description, scope boundary -->
-    <header>
-      <p class="eyebrow">DS2 · local planning tool</p>
-      <h1>ReachFlow</h1>
-      <p class="subtitle">Sales Outreach Cadence Generator</p>
-      <p class="problem">A salesperson wants to plan an exact number of contacts across a few numbered days, keeping a minimum gap between contacts and alternating Email and Call, starting with Email. ReachFlow counts every valid draft schedule exactly and shows a preview, so you can see how many cadences fit the rules before choosing one.</p>
-      <p class="scope"><strong>Scope:</strong> This runs locally and only produces draft schedules. It does not send messages, place calls or store recipients.</p>
-    </header>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <!-- Icons: Jiggicons duotone (licensed; only the icons this page uses are included) -->
+      <symbol id="j-calendar" viewBox="0 0 24 24"><path fill="currentColor" fill-opacity="0.2" fill-rule="evenodd" d="M9.63 6.64Q9.75 6.33 9.75 6L9.75 4L14.25 4L14.25 6A1.74 1.74 0 0 0 17.24 7.24A1.73 1.73 0 0 0 17.75 6L17.75 4A3.74 3.74 0 0 1 21.5 7.75L21.5 9.75A0.75 0.75 0 0 0 20.75 9L3.25 9A0.75 0.75 0 0 0 2.5 9.75L2.5 7.75A3.74 3.74 0 0 1 6.25 4L6.25 6A1.74 1.74 0 0 0 9.24 7.24Q9.49 6.98 9.63 6.64ZM2.5 9.75A0.75 0.75 0 0 0 3.25 10.5L20.75 10.5A0.75 0.75 0 0 0 21.5 9.75L21.5 18.25A3.74 3.74 0 0 1 17.75 22L6.25 22A3.74 3.74 0 0 1 2.5 18.25L2.5 9.75ZM10.9 13.5A1.1 1.1 0 0 1 13.1 13.5A1.1 1.1 0 0 1 10.9 13.5ZM16.25 12.4A1.1 1.1 0 0 0 16.25 14.6A1.1 1.1 0 0 0 16.25 12.4ZM7.75 12.4A1.1 1.1 0 0 0 7.75 14.6A1.1 1.1 0 0 0 7.75 12.4ZM12 16.15A1.1 1.1 0 0 0 12 18.35A1.1 1.1 0 0 0 12 16.15ZM6.65 17.25A1.1 1.1 0 0 1 8.85 17.25A1.1 1.1 0 0 1 6.65 17.25Z"/><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.25 4.75L17.75 4.75A3 3 0 0 1 20.75 7.75L20.75 18.25A3 3 0 0 1 17.75 21.25L6.25 21.25A3 3 0 0 1 3.25 18.25L3.25 7.75A3 3 0 0 1 6.25 4.75Z"/><path d="M3.25 9.75L20.75 9.75"/><path d="M8 2.75L8 6M16 2.75L16 6"/><path d="M6.65 13.5A1.1 1.1 0 0 1 8.85 13.5A1.1 1.1 0 0 1 6.65 13.5Z" fill="currentColor" stroke="none"/><path d="M10.9 13.5A1.1 1.1 0 0 1 13.1 13.5A1.1 1.1 0 0 1 10.9 13.5Z" fill="currentColor" stroke="none"/><path d="M15.15 13.5A1.1 1.1 0 0 1 17.35 13.5A1.1 1.1 0 0 1 15.15 13.5Z" fill="currentColor" stroke="none"/><path d="M6.65 17.25A1.1 1.1 0 0 1 8.85 17.25A1.1 1.1 0 0 1 6.65 17.25Z" fill="currentColor" stroke="none"/><path d="M10.9 17.25A1.1 1.1 0 0 1 13.1 17.25A1.1 1.1 0 0 1 10.9 17.25Z" fill="currentColor" stroke="none"/></g></symbol>
+      <symbol id="j-people" viewBox="0 0 24 24"><path fill="currentColor" fill-opacity="0.2" fill-rule="evenodd" d="M2 19.5Q2 18.81 2.13 18.17Q2.26 17.53 2.51 16.95A5.88 5.88 0 0 1 3.91 14.96Q4.36 14.55 4.88 14.23Q5.4 13.91 5.99 13.69Q6.57 13.47 7.2 13.36A7.42 7.42 0 0 1 9.8 13.36Q10.43 13.47 11.01 13.69Q11.6 13.91 12.12 14.23Q12.64 14.55 13.09 14.96A5.88 5.88 0 0 1 14.49 16.95Q14.74 17.53 14.87 18.17Q15 18.81 15 19.5A2.49 2.49 0 0 1 12.5 22L4.5 22A2.49 2.49 0 0 1 2 19.5Z"/><path fill="currentColor" fill-opacity="0.2" fill-rule="evenodd" d="M4.81 7.32A3.75 3.75 0 0 0 11.99 9.38A3.75 3.75 0 0 0 5.36 5.95A3.74 3.74 0 0 0 4.81 7.32Z"/><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12.93 13.57Q13.38 13.87 13.77 14.23Q13.93 14.39 14.09 14.55Q14.1 14.53 14.11 14.51Q14.3 14.18 14.54 13.9Q14.78 13.63 15.06 13.41Q15.34 13.2 15.64 13.05Q16.28 12.75 17 12.75Q17.72 12.75 18.36 13.05Q18.66 13.2 18.94 13.41Q19.22 13.63 19.46 13.9Q19.7 14.18 19.89 14.51Q20.08 14.86 20.22 15.24Q20.35 15.64 20.43 16.07Q20.5 16.52 20.5 17A0.99 0.99 0 0 1 19.5 18L15.86 18Q16 18.73 16 19.5L19.5 19.5A2.49 2.49 0 0 0 22 17Q22 16.4 21.91 15.83Q21.81 15.27 21.63 14.75Q21.45 14.23 21.19 13.77Q20.93 13.31 20.59 12.92Q20.26 12.53 19.86 12.22Q19.45 11.91 19 11.7Q18.54 11.48 18.04 11.36A4.71 4.71 0 0 0 15.96 11.36Q15.46 11.48 15 11.7Q14.55 11.91 14.14 12.22Q13.74 12.53 13.41 12.92Q13.15 13.22 12.93 13.57Z" fill="currentColor" stroke="none" fill-rule="evenodd"/><path d="M14.25 6.25A2.75 2.75 0 0 1 19.75 6.25A2.75 2.75 0 0 1 14.25 6.25Z"/><path d="M2.75 19.5C2.75 16.2 5.3 14 8.5 14C11.7 14 14.25 16.2 14.25 19.5A1.75 1.75 0 0 1 12.5 21.25L4.5 21.25A1.75 1.75 0 0 1 2.75 19.5Z"/><path d="M5.5 8A3 3 0 0 1 11.5 8A3 3 0 0 1 5.5 8Z"/></g></symbol>
+      <symbol id="j-arrow-autofit-width" viewBox="0 0 24 24"><path fill="currentColor" fill-opacity="0.2" fill-rule="evenodd" d="M5 2.5L19 2.5A3 3 0 0 1 22 5.5L22 8.5A3 3 0 0 1 19 11.5L5 11.5A3 3 0 0 1 2 8.5L2 5.5A3 3 0 0 1 5 2.5Z"/><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.25L19 3.25A2.25 2.25 0 0 1 21.25 5.5L21.25 8.5A2.25 2.25 0 0 1 19 10.75L5 10.75A2.25 2.25 0 0 1 2.75 8.5L2.75 5.5A2.25 2.25 0 0 1 5 3.25Z"/><path d="M2.75 17.25L21.25 17.25"/><path d="M6.25 20.75L3.05 17.55A0.42 0.42 0 0 1 3.05 16.95L6.25 13.75"/><path d="M17.75 13.75L20.95 16.95A0.42 0.42 0 0 1 20.95 17.55L17.75 20.75"/></g></symbol>
+      <symbol id="j-add" viewBox="0 0 24 24"><path fill="currentColor" fill-opacity="0.2" fill-rule="evenodd" d="M12.75 11.25L12.75 3.25A0.75 0.75 0 0 0 11.25 3.25L11.25 11.25L3.25 11.25A0.75 0.75 0 0 0 3.25 12.75L11.25 12.75L11.25 20.75A0.75 0.75 0 0 0 12.75 20.75L12.75 12.75L20.75 12.75A0.75 0.75 0 0 0 20.75 11.25L12.75 11.25Z"/><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.25L12 20.75M3.25 12L20.75 12"/></g></symbol>
+      <symbol id="j-arrow-up-right" viewBox="0 0 24 24"><path fill="currentColor" fill-opacity="0.2" d="M3.53 19.41L18.71 4.23A0.75 0.75 0 0 1 19.77 5.29L4.59 20.47A0.75 0.75 0 0 1 3.53 19.41Z"/><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.06 19.94L19.24 4.76"/><path d="M11.03 4.76L18.54 4.76A0.7 0.7 0 0 1 19.24 5.46L19.24 12.97"/></g></symbol>
+      <symbol id="j-play" viewBox="0 0 24 24"><path fill="currentColor" fill-opacity="0.2" fill-rule="evenodd" d="M4.6 4.74Q4.5 5.11 4.5 5.5L4.5 18.5A2.99 2.99 0 0 0 9 21.1L20.25 14.6A2.99 2.99 0 0 0 20.25 9.4L9 2.9A2.99 2.99 0 0 0 4.6 4.74Z"/><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.25 5.5A2.25 2.25 0 0 1 8.63 3.55L19.88 10.05A2.25 2.25 0 0 1 19.88 13.95L8.63 20.45A2.25 2.25 0 0 1 5.25 18.5Z"/></g></symbol>
+      <symbol id="j-checkmark" viewBox="0 0 24 24"><path fill="currentColor" fill-opacity="0.2" d="M3.78 11.97L9.09 17.28A0.15 0.15 0 0 0 8.88 17.29L20.2 5.24A0.75 0.75 0 0 1 21.3 6.26L9.97 18.31A1.34 1.34 0 0 1 8.03 18.34L2.72 13.03A0.75 0.75 0 0 1 3.78 11.97Z"/><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.25 12.5L8.56 17.81A0.6 0.6 0 0 0 9.42 17.8L20.75 5.75"/></g></symbol>
+      <symbol id="j-dismiss" viewBox="0 0 24 24"><path fill="currentColor" fill-opacity="0.2" fill-rule="evenodd" d="M12 10.94L4.78 3.72A0.75 0.75 0 0 0 3.72 4.78L10.94 12L3.72 19.22A0.75 0.75 0 0 0 4.78 20.28L12 13.06L19.22 20.28A0.75 0.75 0 0 0 20.28 19.22L13.06 12L20.28 4.78A0.75 0.75 0 0 0 19.22 3.72L12 10.94Z"/><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.25 4.25L19.75 19.75M19.75 4.25L4.25 19.75"/></g></symbol>
+      <symbol id="j-chevron-up" viewBox="0 0 24 24"><path fill="currentColor" fill-opacity="0.2" d="M3.7 14.95L10.78 7.88A1.71 1.71 0 0 1 13.22 7.88L20.3 14.95A1.13 1.13 0 0 1 18.7 16.55L11.63 9.47A0.52 0.52 0 0 0 12.37 9.47L5.3 16.55A1.13 1.13 0 0 1 3.7 14.95Z"/><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 15.75L11.58 8.67A0.6 0.6 0 0 1 12.42 8.67L19.5 15.75"/></g></symbol>
+      <symbol id="j-chevron-down" viewBox="0 0 24 24"><path fill="currentColor" fill-opacity="0.2" d="M20.3 9.05L13.22 16.12A1.71 1.71 0 0 1 10.78 16.12L3.7 9.05A1.12 1.12 0 0 1 5.3 7.45L12.37 14.53A0.52 0.52 0 0 0 11.63 14.53L18.7 7.45A1.13 1.13 0 0 1 20.3 9.05Z"/><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 8.25L12.42 15.33A0.6 0.6 0 0 1 11.58 15.33L4.5 8.25"/></g></symbol>
+      <symbol id="j-info" viewBox="0 0 24 24"><path fill="currentColor" fill-opacity="0.2" fill-rule="evenodd" d="M2 12A9.99 9.99 0 0 1 13.82 2.17A9.99 9.99 0 0 1 21.3 15.68A9.98 9.98 0 0 1 8.32 21.3A9.98 9.98 0 0 1 2 12ZM10.75 7.6A1.25 1.25 0 0 1 13.25 7.6A1.25 1.25 0 0 1 10.75 7.6ZM12.75 11.25L12.75 16.75A0.75 0.75 0 0 1 11.25 16.75L11.25 11.25A0.75 0.75 0 0 1 12.75 11.25Z"/><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.75 12A9.25 9.25 0 0 1 21.25 12A9.25 9.25 0 0 1 2.75 12Z"/><path d="M10.75 7.6A1.25 1.25 0 0 1 13.25 7.6A1.25 1.25 0 0 1 10.75 7.6Z" fill="currentColor" stroke="none"/><path d="M12 11.25L12 16.75"/></g></symbol>
+      <symbol id="j-warning" viewBox="0 0 24 24"><path fill="currentColor" fill-opacity="0.2" fill-rule="evenodd" d="M10.03 3.64Q9.78 3.9 9.61 4.21L2.5 16.77A2.99 2.99 0 0 0 5.11 21.25L18.89 21.25A2.99 2.99 0 0 0 21.5 16.77L14.39 4.21A2.74 2.74 0 0 0 10.03 3.64ZM12.75 9L12.75 13.5A0.75 0.75 0 0 1 11.25 13.5L11.25 9A0.75 0.75 0 0 1 12.75 9ZM12 15.65A1.1 1.1 0 0 0 12 17.85A1.1 1.1 0 0 0 12 15.65Z"/><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.26 4.58A2 2 0 0 1 13.74 4.58L20.85 17.14A2.25 2.25 0 0 1 18.89 20.5L5.11 20.5A2.25 2.25 0 0 1 3.15 17.14Z"/><path d="M12 9L12 13.5"/><path d="M10.9 16.75A1.1 1.1 0 0 1 13.1 16.75A1.1 1.1 0 0 1 10.9 16.75Z" fill="currentColor" stroke="none"/></g></symbol>
+      <symbol id="j-document-csv" viewBox="0 0 24 24"><path fill="currentColor" fill-opacity="0.2" fill-rule="evenodd" d="M12.85 2Q12.83 2.02 12.8 2.04A2.14 2.14 0 0 0 12 3.72L12 7A2.48 2.48 0 0 0 14.5 9.5L17.78 9.5A2.14 2.14 0 0 0 19.46 8.7Q19.48 8.67 19.5 8.65L19.5 10.03Q19.25 10 19 10L5 10Q4.75 10 4.5 10.03L4.5 5.25A3.24 3.24 0 0 1 7.75 2L12.85 2Z"/><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.25 11.75L5.25 5.25A2.5 2.5 0 0 1 7.75 2.75L13.34 2.75A1 1 0 0 1 14.04 3.04L18.46 7.46A1 1 0 0 1 18.75 8.16L18.75 11.75"/><path d="M13.75 2.75L13.75 6.25A1.5 1.5 0 0 0 15.25 7.75L18.75 7.75"/><path d="M7.25 16.25A1.75 1.75 0 0 0 3.75 16.25L3.75 19A1.75 1.75 0 0 0 7.25 19"/><path d="M13.75 16.06Q13.75 15.76 13.63 15.49Q13.49 15.19 13.24 14.96Q12.98 14.73 12.64 14.61Q12.33 14.5 12 14.5Q11.67 14.5 11.36 14.61Q11.02 14.73 10.76 14.96Q10.51 15.19 10.37 15.49Q10.25 15.76 10.25 16.06Q10.25 16.36 10.37 16.64Q10.51 16.94 10.76 17.17Q11.02 17.4 11.36 17.52Q11.67 17.62 12 17.63Q12.33 17.63 12.64 17.73Q12.98 17.85 13.24 18.08Q13.49 18.31 13.63 18.61Q13.75 18.89 13.75 19.19Q13.75 19.49 13.63 19.76Q13.49 20.06 13.24 20.29Q12.98 20.52 12.64 20.64Q12.33 20.75 12 20.75Q11.67 20.75 11.36 20.64Q11.02 20.52 10.76 20.29Q10.51 20.06 10.37 19.76Q10.25 19.49 10.25 19.19"/><path d="M16.75 14.5L18.02 19.03A0.5 0.5 0 0 0 18.98 19.03L20.25 14.5"/></g></symbol>
+    </defs>
+  </svg>
 
-    <!-- FR-02 / FR-03 [F-M3-01, F-M3-02]: inputs, template editor, execute -->
-    <section class="card" aria-labelledby="input-heading">
-      <h2 id="input-heading">Define the search</h2>
-      <form id="cadence-form" novalidate>
-        <div class="grid">
-          <label for="horizon">Planning days <span class="range">0–7</span>
-            <input id="horizon" name="horizon" type="number" inputmode="numeric" min="0" max="7" step="1" value="3" aria-describedby="horizon-help" required>
-          </label>
-          <label for="contacts">Exact contacts <span class="range">0–days</span>
-            <input id="contacts" name="contacts" type="number" inputmode="numeric" min="0" max="7" step="1" value="2" aria-describedby="contacts-help" required>
-          </label>
-          <label for="gap">Minimum gap <span class="range">1–7</span>
-            <input id="gap" name="gap" type="number" inputmode="numeric" min="1" max="7" step="1" value="1" aria-describedby="gap-help" required>
-          </label>
-        </div>
-        <p class="hint" id="horizon-help">Days are numbered 1 to <i>t</i>.</p>
-        <p class="hint" id="contacts-help">Exactly <i>r</i> contacts are placed; every other day is a wait (W).</p>
-        <p class="hint" id="gap-help">Consecutive contacts are at least <i>g</i> days apart (<i>g</i> = 1 allows back-to-back days).</p>
-
-        <fieldset class="templates">
-          <legend>Templates <span class="range" id="template-count">0 of 4</span></legend>
-          <div class="template-head" aria-hidden="true"><span>ID</span><span>Channel</span><span>Preview text</span><span></span></div>
-          <div id="templates"></div>
-          <button id="add-template" type="button" class="secondary">+ Add template</button>
-          <p class="hint">Contact 1 uses an Email template, contact 2 a Call template, and so on, alternating. The ID <code>W</code> is reserved for waits.</p>
-        </fieldset>
-
-        <button class="primary" type="submit">Execute algorithm</button>
-      </form>
-    </section>
-
-    <!-- FR-04 / FR-05 / FR-06 [F-M3-03, F-M3-04]: results and states -->
-    <section class="card" aria-labelledby="result-heading">
-      <div class="section-heading">
-        <h2 id="result-heading">Result</h2>
-        <span id="status" class="badge" data-state="idle" role="status" aria-live="polite">Not run</span>
+  <div class="shell">
+    <!-- FR-01 [F-M3-01]: title -->
+    <aside class="sidebar">
+      <h1 class="brand"><img src="landing/assets/logo-mark.png" alt="" width="30" height="30">ReachFlow</h1>
+      <button type="button" class="new-run" id="new-run"><svg class="icon" aria-hidden="true"><use href="#j-add"/></svg>New cadence</button>
+      <!-- Runs from this tab only, held in memory: nothing is stored (PRD non-goals, INV-003) -->
+      <section class="runs" aria-labelledby="runs-heading">
+        <h2 id="runs-heading" class="runs-title">Generated</h2>
+        <ul id="run-list" class="run-list"></ul>
+      </section>
+      <div class="sidebar-foot">
+        <a class="about-link" href="landing/"><span class="about-text">About ReachFlow</span><svg class="icon" aria-hidden="true"><use href="#j-arrow-up-right"/></svg></a>
+        <!-- FR-01 [F-M3-01]: scope boundary -->
+        <p class="scope"><strong>Drafts only.</strong> ReachFlow runs locally and does not send messages, place calls or store recipients.</p>
       </div>
-      <div id="result" tabindex="-1"><p class="muted">Enter inputs and execute the algorithm.</p></div>
-    </section>
+    </aside>
 
-    <section class="card explanation" aria-labelledby="explain-heading">
-      <h2 id="explain-heading">How it works</h2>
-      <p><strong>1. Recursive date count.</strong> <i>D(t, r)</i> counts the ways to place the remaining <i>r</i> contacts from day <i>t</i> on. Each day is either skipped (move to day <i>t</i> + 1) or used (the next contact can come no earlier than day <i>t</i> + <i>g</i>).</p>
-      <code>D(t, r) = D(t+1, r) + D(t+g, r−1)</code>
-      <p>Base cases: <i>D(t, 0) = 1</i> (every contact is placed), and <i>D(t, r) = 0</i> when fewer than <i>r</i> days remain.</p>
-      <p><strong>2. Counting principle.</strong> For a fixed date pattern, each contact position chooses independently from the templates of its required channel, so the choices multiply.</p>
-      <code>P = e × c × e × …  (one factor per contact)</code>
-      <code>N = D(1, r) × P</code>
-      <p>Here <i>e</i> and <i>c</i> are the numbers of Email and Call templates. The unrestricted comparison, (<i>k</i> + 1)<sup><i>t</i></sup>, puts any of the <i>k</i> templates or a wait on every day with no rules applied.</p>
-    </section>
+    <main>
+      <!-- FR-01 [F-M3-01]: problem description -->
+      <header class="page-head">
+        <div>
+          <p class="eyebrow">Sales Outreach Cadence Generator</p>
+          <h2 class="page-title">Find every cadence that fits.</h2>
+          <p class="problem">Set your days, contacts and spacing. ReachFlow counts every Email-and-Call schedule that fits, exactly, and shows you the options.</p>
+        </div>
+      </header>
 
-    <footer>ReachFlow creates draft schedules only. It does not send messages, make calls or store recipients.</footer>
-  </main>
+      <div class="workspace">
+        <!-- FR-02 / FR-03 [F-M3-01, F-M3-02]: inputs, template editor, execute -->
+        <section class="card inputs" aria-labelledby="input-heading">
+          <form id="cadence-form" novalidate>
+            <div class="step-block">
+              <h2 id="input-heading" class="step-title"><span class="step-n">1</span>Search criteria</h2>
+              <div class="param">
+                <svg class="icon param-icon" data-anim="flip" aria-hidden="true"><use href="#j-calendar"/></svg>
+                <label for="horizon">Planning days <span class="range">0–7</span></label>
+                <p class="hint" id="horizon-help">How long the cadence runs.</p>
+                <div class="stepper">
+                  <input id="horizon" name="horizon" type="number" inputmode="numeric" min="0" max="7" step="1" value="3" aria-describedby="horizon-help" required>
+                  <span class="stepper-btns"><button type="button" tabindex="-1" data-step="up" aria-label="Increase planning days"><svg aria-hidden="true"><use href="#j-chevron-up"/></svg></button><button type="button" tabindex="-1" data-step="down" aria-label="Decrease planning days"><svg aria-hidden="true"><use href="#j-chevron-down"/></svg></button></span>
+                </div>
+              </div>
+              <div class="param">
+                <svg class="icon param-icon" data-anim="hop" aria-hidden="true"><use href="#j-people"/></svg>
+                <label for="contacts">Exact contacts <span class="range">0–days</span></label>
+                <p class="hint" id="contacts-help">Touches to place. Other days wait.</p>
+                <div class="stepper">
+                  <input id="contacts" name="contacts" type="number" inputmode="numeric" min="0" max="7" step="1" value="2" aria-describedby="contacts-help" required>
+                  <span class="stepper-btns"><button type="button" tabindex="-1" data-step="up" aria-label="Increase exact contacts"><svg aria-hidden="true"><use href="#j-chevron-up"/></svg></button><button type="button" tabindex="-1" data-step="down" aria-label="Decrease exact contacts"><svg aria-hidden="true"><use href="#j-chevron-down"/></svg></button></span>
+                </div>
+              </div>
+              <div class="param">
+                <svg class="icon param-icon" data-anim="stretch" aria-hidden="true"><use href="#j-arrow-autofit-width"/></svg>
+                <label for="gap">Minimum gap <span class="range">1–7</span></label>
+                <p class="hint" id="gap-help">Days between touches. 1 = back-to-back.</p>
+                <div class="stepper">
+                  <input id="gap" name="gap" type="number" inputmode="numeric" min="1" max="7" step="1" value="1" aria-describedby="gap-help" required>
+                  <span class="stepper-btns"><button type="button" tabindex="-1" data-step="up" aria-label="Increase minimum gap"><svg aria-hidden="true"><use href="#j-chevron-up"/></svg></button><button type="button" tabindex="-1" data-step="down" aria-label="Decrease minimum gap"><svg aria-hidden="true"><use href="#j-chevron-down"/></svg></button></span>
+                </div>
+              </div>
+            </div>
+
+            <fieldset class="step-block templates">
+              <legend class="step-title"><span class="step-n">2</span>Templates <span class="range" id="template-count">0 of 4</span></legend>
+              <p class="hint step-sub">Email first, then Call, alternating. Add at least one of each.</p>
+              <div class="template-head" aria-hidden="true"><span>ID</span><span>Channel</span><span>Preview text</span><span></span></div>
+              <div id="templates"></div>
+              <button id="add-template" type="button" class="add">+ Add template</button>
+            </fieldset>
+
+            <div class="form-foot">
+              <button class="primary" type="submit" aria-label="Generate schedules" data-phase="idle">
+                <span class="btn-face btn-idle"><svg class="icon" aria-hidden="true"><use href="#j-play"/></svg>Generate schedules</span>
+                <span class="btn-face btn-loading" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="btn-face btn-done" aria-hidden="true"><svg class="icon ok-icon" aria-hidden="true"><use href="#j-checkmark"/></svg><svg class="icon err-icon" aria-hidden="true"><use href="#j-warning"/></svg><span class="btn-done-text">Done</span></span>
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <div class="right">
+          <!-- FR-04 / FR-05 / FR-06 [F-M3-03, F-M3-04]: results and states -->
+          <section class="card results" aria-labelledby="result-heading">
+            <div class="banner">
+              <span class="state-icon" aria-hidden="true"></span>
+              <div class="banner-text">
+                <h2 id="result-heading">Result</h2>
+                <span id="status" class="status" data-state="idle" role="status" aria-live="polite">Not run</span>
+              </div>
+              <span class="stale-pill" id="stale" hidden>Inputs changed · generate again to update</span>
+            </div>
+            <div id="result" tabindex="-1">
+              <div class="placeholder">
+                <p class="placeholder-title">Three steps to your first cadence</p>
+                <ol class="quickstart">
+                  <li><span class="step-n sm">1</span><strong>Set the rules</strong><span>Days, touches and spacing.</span></li>
+                  <li><span class="step-n sm">2</span><strong>Add templates</strong><span>At least one Email and one Call.</span></li>
+                  <li><span class="step-n sm">3</span><strong>Generate</strong><span>Get the exact count and a preview.</span></li>
+                </ol>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </div>
+
+      <section class="card explanation" aria-labelledby="explain-heading">
+        <div class="explain-head">
+          <p class="explain-eyebrow">The math behind it</p>
+          <h2 id="explain-heading">How it works</h2>
+          <p class="explain-sub">Three steps. Every schedule counted exactly, no sampling.</p>
+        </div>
+        <ol class="steps">
+          <li class="step">
+            <span class="step-n">1</span>
+            <h3>Place the days</h3>
+            <p>Each day is skipped or used. Touches never come closer than the gap.</p>
+            <code>D(t, r) = D(t+1, r) + D(t+g, r−1)</code>
+          </li>
+          <li class="step">
+            <span class="step-n">2</span>
+            <h3>Pick the messages</h3>
+            <p>Each touch picks from its channel's templates, so the choices multiply.</p>
+            <code>P = e × c × e × …</code>
+          </li>
+          <li class="step">
+            <span class="step-n">3</span>
+            <h3>Count them all</h3>
+            <p>Every day pattern pairs with every message mix.</p>
+            <code>N = D(1, r) × P</code>
+          </li>
+        </ol>
+        <details class="guide">
+          <summary>Tips and edge cases</summary>
+          <div class="tips">
+            <div class="tip"><strong>Up to 4 templates</strong><span>The ID <code>W</code> is reserved for wait days.</span></div>
+            <div class="tip"><strong>0 contacts</strong><span>A valid empty plan: one schedule, all waits.</span></div>
+            <div class="tip"><strong>Zero schedules</strong><span>The rules can't fit, and ReachFlow says why. Not an error.</span></div>
+            <div class="tip"><strong>Preview up to 100</strong><span>The total is always exact. Export the preview as CSV.</span></div>
+            <div class="tip wide"><strong>Base cases</strong><span><i>D(t, 0) = 1</i>, and <i>D(t, r) = 0</i> when fewer than <i>r</i> days remain. <b>Details</b> also compares against the unrestricted (<i>k</i> + 1)<sup><i>t</i></sup>.</span></div>
+          </div>
+        </details>
+      </section>
+    </main>
+  </div>
   <script src="app.js"></script>
 </body>
 </html>
