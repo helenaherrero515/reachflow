@@ -129,7 +129,7 @@ From the repository root, start the local server:
 python src/application/server.py
 ```
 
-Open <http://127.0.0.1:3000> for the planner, or <http://127.0.0.1:3000/landing/> for the landing page. Stop the server with `Ctrl+C`.
+Open <http://127.0.0.1:3000> for the landing page, or <http://127.0.0.1:3000/planner/> to open the planner directly. Stop the server with `Ctrl+C`.
 
 Run the algorithm and HTTP tests:
 

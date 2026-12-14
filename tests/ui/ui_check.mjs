@@ -17,6 +17,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const PORT = 3123;
 const URL = `http://127.0.0.1:${PORT}/`;
+const APP_URL = `${URL}planner/`;
 const shotArg = process.argv.indexOf("--screenshots");
 const SHOT_DIR = shotArg !== -1 ? resolve(process.argv[shotArg + 1]) : null;
 // Checks run at 1000px. Screenshots are taken at 1280px, so they show the planner's desktop
@@ -111,7 +112,7 @@ async function waitFor(expression, label, timeout = 5000) {
 }
 
 async function load() {
-  await send("Page.navigate", { url: URL });
+  await send("Page.navigate", { url: APP_URL });
   await waitFor(`document.readyState === "complete" && !!document.querySelector("#templates .template-row")`, "page load");
 }
 

@@ -136,7 +136,7 @@ class ServerTests(unittest.TestCase):
     def test_static_frontend(self):
         root = Path(__file__).resolve().parents[1] / "src" / "ui"
         for path, file in (
-            ("/", "index.html"),
+            ("/planner/", "index.html"),
             ("/app.js", "app.js"),
             ("/styles.css", "styles.css"),
         ):
@@ -145,3 +145,12 @@ class ServerTests(unittest.TestCase):
                 self.assertEqual(code, 200)
                 self.assertGreater(len(body), 0)
                 self.assertEqual(body, (root / file).read_bytes())
+
+        code, headers, body = self.request("GET", "/")
+        self.assertEqual(code, 302)
+        self.assertEqual(headers["Location"], "/landing/")
+        self.assertEqual(body, b"")
+
+        code, headers, body = self.request("GET", "/landing/")
+        self.assertEqual(code, 200)
+        self.assertIn(b"Open the planner", body)

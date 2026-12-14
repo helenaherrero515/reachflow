@@ -2,7 +2,7 @@
 
 // The live planner inside the tour laptop.
 //
-// The laptop's screen loads the real planner (../) in an iframe and plays each tour step
+// The laptop's screen loads the real planner (../planner/) in an iframe and plays each tour step
 // on it: a cursor moves, clicks the steppers, types into the fields and presses Generate,
 // and a camera zooms and pans to what changed. Each step loops while it is on screen.
 // The planner runs unchanged against the local server; the demo only drives its DOM.
@@ -68,7 +68,7 @@ window.tourDemo = (() => {
   new IntersectionObserver(([entry], observer) => {
     if (!entry.isIntersecting) return;
     observer.disconnect();
-    frame.src = "../";
+  frame.src = "../planner/";
   }, { rootMargin: "800px 0px" }).observe(screen);
 
   new IntersectionObserver(([entry]) => {

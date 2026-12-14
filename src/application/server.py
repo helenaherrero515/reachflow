@@ -45,6 +45,17 @@ class Handler(SimpleHTTPRequestHandler):
             self._json(200, {"ok": True, "service": "reachflow", "status": "ready"})
         elif path == "/api" or path.startswith("/api/"):
             self._error(404, "Unknown API route.")
+        elif path == "/":
+            self.send_response(302)
+            self.send_header("Location", "/landing/")
+            self.end_headers()
+        elif path == "/planner":
+            self.send_response(302)
+            self.send_header("Location", "/planner/")
+            self.end_headers()
+        elif path == "/planner/":
+            self.path = "/index.html"
+            super().do_GET()
         else:
             super().do_GET()
 
