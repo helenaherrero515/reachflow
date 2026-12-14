@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" font-family="Segoe UI, system-ui, -apple-system, sans-serif">
+  <!-- ReachFlow system design. Every box names a real file, route or function in the repository
+       (src/ui, src/application/server.py, src/algorithms/reachflow.py). -->
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10z" fill="#5a6678"/>
+    </marker>
+    <style>
+      .zone { fill: #f6f8fc; stroke: #cfd6e1; stroke-width: 1.5; }
+      .box { fill: #fff; stroke: #cfd6e1; stroke-width: 1.5; }
+      .key { fill: #edf3fe; stroke: #c4d6f7; stroke-width: 1.5; }
+      .step { fill: #fff; stroke: #c4d6f7; stroke-width: 1.5; }
+      .zone-title { font-size: 13px; font-weight: 700; fill: #5a6678; letter-spacing: .08em; }
+      .title { font-size: 17px; font-weight: 600; fill: #0b1b33; }
+      .sub { font-size: 13px; fill: #5a6678; }
+      .mono { font-family: Consolas, "Cascadia Mono", ui-monospace, monospace; font-size: 13px; fill: #174fb6; }
+      .body { font-size: 13.5px; fill: #3a475c; }
+      .flow { stroke: #5a6678; stroke-width: 1.6; fill: none; }
+      .flow-label { font-size: 12.5px; fill: #3a475c; paint-order: stroke; stroke: #fff; stroke-width: 6px; stroke-linejoin: round; }
+      .n { font-size: 13px; font-weight: 700; fill: #fff; }
+    </style>
+  </defs>
+
+  <rect width="1280" height="800" fill="#fff"/>
+  <text x="40" y="48" font-size="26" font-weight="700" fill="#0b1b33">ReachFlow system design</text>
+  <text x="40" y="74" class="sub">One local Python process serves the pages and the API. No database, no outbound network, nothing is sent: the output is draft schedules on screen (and an optional CSV made in the browser).</text>
+
+  <!-- Browser -->
+  <rect class="zone" x="40" y="100" width="400" height="660" rx="16"/>
+  <text x="62" y="130" class="zone-title">BROWSER</text>
+
+  <rect class="key" x="62" y="146" width="356" height="300" rx="12"/>
+  <text x="82" y="176" class="title">Planner  <tspan class="mono">/</tspan></text>
+  <text x="82" y="198" class="mono">src/ui/index.html · app.js · styles.css</text>
+  <text x="82" y="228" class="body">• Form: planning days, exact contacts,</text>
+  <text x="96" y="247" class="body">minimum gap, up to 4 templates</text>
+  <text x="82" y="272" class="body">• readForm() → fetch POST /api/generate</text>
+  <text x="82" y="297" class="body">• Renders D × P = N, the factors, a preview</text>
+  <text x="96" y="316" class="body">of up to 100 schedules and the details</text>
+  <text x="82" y="341" class="body">• States: complete, partial, empty plan,</text>
+  <text x="96" y="360" class="body">zero schedules, input error, backend unavailable</text>
+  <text x="82" y="385" class="body">• Runs from this tab kept in memory only</text>
+  <text x="82" y="410" class="body">• CSV export built in the browser</text>
+
+  <rect class="box" x="62" y="466" width="356" height="150" rx="12"/>
+  <text x="82" y="496" class="title">Landing page  <tspan class="mono">/landing/</tspan></text>
+  <text x="82" y="518" class="mono">src/ui/landing/</text>
+  <text x="82" y="546" class="body">• Static introduction (GSAP, Lenis, no build)</text>
+  <text x="82" y="571" class="body">• The tour laptop loads the planner in an</text>
+  <text x="96" y="590" class="body">inert iframe and drives it as a demo</text>
+
+  <rect class="box" x="62" y="636" width="356" height="104" rx="12"/>
+  <text x="82" y="666" class="title">Headless UI check</text>
+  <text x="82" y="688" class="mono">tests/ui/ui_check.mjs</text>
+  <text x="82" y="714" class="body">Drives the real UI in Chrome or Edge against</text>
+  <text x="82" y="732" class="body">the real backend (14 checks, these screenshots)</text>
+
+  <!-- Server -->
+  <rect class="zone" x="500" y="100" width="340" height="660" rx="16"/>
+  <text x="522" y="130" class="zone-title">LOCAL SERVER · 127.0.0.1:3000</text>
+
+  <rect class="box" x="522" y="146" width="296" height="110" rx="12"/>
+  <text x="542" y="176" class="title">HTTP server</text>
+  <text x="542" y="198" class="mono">src/application/server.py</text>
+  <text x="542" y="224" class="body">ThreadingHTTPServer, Python standard</text>
+  <text x="542" y="243" class="body">library only</text>
+
+  <rect class="key" x="522" y="276" width="296" height="150" rx="12"/>
+  <text x="542" y="304" class="mono">POST /api/generate</text>
+  <text x="542" y="330" class="body">• One Content-Length, body ≤ 64 KiB</text>
+  <text x="542" y="354" class="body">• Strict UTF-8 JSON (no NaN/Infinity)</text>
+  <text x="542" y="378" class="body">• Calls generate(data)</text>
+  <text x="542" y="402" class="body">• 200 with ok: true, or 400 with errors</text>
+
+  <rect class="box" x="522" y="446" width="296" height="74" rx="12"/>
+  <text x="542" y="474" class="mono">GET /api/health</text>
+  <text x="542" y="500" class="body">ok: true, status: "ready"</text>
+
+  <rect class="box" x="522" y="540" width="296" height="86" rx="12"/>
+  <text x="542" y="568" class="mono">GET /, /landing/, assets</text>
+  <text x="542" y="594" class="body">Static files from src/ui</text>
+  <text x="542" y="613" class="body">(UI_ROOT)</text>
+
+  <rect class="box" x="522" y="646" width="296" height="94" rx="12"/>
+  <text x="542" y="674" class="title">Tests</text>
+  <text x="542" y="696" class="mono">tests/test_server.py</text>
+  <text x="542" y="720" class="body">HTTP routes, limits and static files</text>
+
+  <!-- Algorithm -->
+  <rect class="zone" x="900" y="100" width="340" height="660" rx="16"/>
+  <text x="922" y="130" class="zone-title">ALGORITHM · generate(data)</text>
+  <text x="922" y="152" class="mono">src/algorithms/reachflow.py</text>
+
+  <g>
+    <rect class="step" x="922" y="168" width="296" height="80" rx="12"/>
+    <circle cx="946" cy="194" r="12" fill="#1f63e0"/><text x="946" y="198.5" class="n" text-anchor="middle">1</text>
+    <text x="966" y="199" class="mono">validate_input(data)</text>
+    <text x="942" y="226" class="body">Bounds, IDs, reserved W, channels,</text>
+    <text x="942" y="242" class="body">text. Any error → ok: false</text>
+
+    <rect class="step" x="922" y="264" width="296" height="104" rx="12"/>
+    <circle cx="946" cy="290" r="12" fill="#1f63e0"/><text x="946" y="294.5" class="n" text-anchor="middle">2</text>
+    <text x="966" y="295" class="mono">count_feasible_date_patterns</text>
+    <text x="942" y="320" class="body">Recursion: skip day one, or use it and</text>
+    <text x="942" y="338" class="body">jump by the gap → D</text>
+    <text x="942" y="358" class="mono" font-size="12">D = count(t−1, r) + count(t−g, r−1)</text>
+
+    <rect class="step" x="922" y="384" width="296" height="104" rx="12"/>
+    <circle cx="946" cy="410" r="12" fill="#1f63e0"/><text x="946" y="414.5" class="n" text-anchor="middle">3</text>
+    <text x="966" y="415" class="mono">compute_assignment_factors</text>
+    <text x="942" y="440" class="body">Contacts alternate Email, Call, …</text>
+    <text x="942" y="458" class="body">Counting Principle: P = product</text>
+    <text x="942" y="478" class="mono" font-size="12">N = D × P</text>
+
+    <rect class="step" x="922" y="504" width="296" height="104" rx="12"/>
+    <circle cx="946" cy="530" r="12" fill="#1f63e0"/><text x="946" y="534.5" class="n" text-anchor="middle">4</text>
+    <text x="966" y="535" class="mono">build_schedule_preview</text>
+    <text x="942" y="560" class="body">Ordered by dates, then template IDs;</text>
+    <text x="942" y="578" class="body">stops at PREVIEW_LIMIT = 100. The</text>
+    <text x="942" y="596" class="body">total N stays exact.</text>
+
+    <rect class="step" x="922" y="624" width="296" height="116" rx="12"/>
+    <text x="942" y="652" class="title">Response</text>
+    <text x="942" y="676" class="mono" font-size="12">pattern_count, factors,</text>
+    <text x="942" y="694" class="mono" font-size="12">assignments_per_pattern, total,</text>
+    <text x="942" y="712" class="mono" font-size="12">unrestricted, preview,</text>
+    <text x="942" y="730" class="mono" font-size="12">displayed_count, all_displayed</text>
+  </g>
+
+  <!-- Flows -->
+  <path class="flow" d="M418 316 H516" marker-end="url(#arrow)"/>
+  <text x="468" y="306" class="flow-label" text-anchor="middle">JSON request</text>
+  <path class="flow" d="M522 384 H424" marker-end="url(#arrow)"/>
+  <text x="470" y="374" class="flow-label" text-anchor="middle">counts +</text>
+  <text x="470" y="404" class="flow-label" text-anchor="middle">preview</text>
+  <path class="flow" d="M418 583 H516" marker-end="url(#arrow)" stroke-dasharray="5 5"/>
+  <text x="468" y="573" class="flow-label" text-anchor="middle">pages</text>
+  <path class="flow" d="M818 330 C866 330 870 208 916 208" marker-end="url(#arrow)"/>
+  <text x="870" y="252" class="flow-label" text-anchor="middle">generate</text>
+  <path class="flow" d="M922 682 C866 682 870 400 824 400" marker-end="url(#arrow)"/>
+  <text x="872" y="560" class="flow-label" text-anchor="middle">result</text>
+  <path class="flow" d="M1070 248 V258" marker-end="url(#arrow)"/>
+  <path class="flow" d="M1070 368 V378" marker-end="url(#arrow)"/>
+  <path class="flow" d="M1070 488 V498" marker-end="url(#arrow)"/>
+  <path class="flow" d="M1070 608 V618" marker-end="url(#arrow)"/>
+</svg>

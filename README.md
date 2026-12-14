@@ -8,7 +8,7 @@
 
   _Recursive counting · deterministic schedules · inspectable mathematics_
 
-  [![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+  [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
   [![Tests](https://img.shields.io/badge/tests-30%20passing-2ea44f)](tests/)
   [![UI checks](https://img.shields.io/badge/UI%20checks-14%20passing-2ea44f)](tests/ui/)
   [![No dependencies](https://img.shields.io/badge/dependencies-none-6f42c1)](#technology-stack)
@@ -110,7 +110,7 @@ Still to do for milestones M4 and M5:
 
 - Complete the guide's documented five-case test table with actual outputs.
 - Finish documentation Sections 1–15.
-- Capture screenshots of actual executions and prepare demonstration materials.
+- Capture screenshots of the demonstration run and prepare demonstration materials. UI state screenshots and the system design diagram are in `screenshots/ui/`.
 - Obtain team and instructor review and approval.
 
 Instructor approval, deadline, measured runtime, usability evidence, and sales impact remain unestablished.
