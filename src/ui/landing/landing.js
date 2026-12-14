@@ -190,12 +190,14 @@ if (hasGsap) {
         gsap.to(els, { ...hidden(dir), duration: 0.8, ease: "power2.in", stagger: { each: stagger, from: dir > 0 ? "end" : "start" }, overwrite: true });
       };
       // Inside a pinned section the element stands still while the section is pinned, so its
-      // fade-out comes that much scroll later.
+      // fade-out comes that much scroll later. pinnedContainer keeps the positions right when
+      // ScrollTrigger re-measures mid-page (a resize, a tab shown again).
       const section = box.closest(".tour-section, .how");
       const pinned = section && ScrollTrigger.getAll().find((t) => t.pin === section);
       ScrollTrigger.create({
         trigger: box, start,
         end: pinned ? () => `${end}-=${pinned.end - pinned.start}` : end,
+        pinnedContainer: pinned ? section : undefined,
         refreshPriority: -1, // measure after the pinned sections have added their scroll length
         onEnter: show, onEnterBack: show,
         onLeave: () => hide(-1), onLeaveBack: () => hide(1),
