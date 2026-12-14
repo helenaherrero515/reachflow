@@ -64,4 +64,11 @@ Goal: assemble the 15-section submission evidence required by the professor.
 
 ## Current baseline mapping
 
-The current local change covers the first implementation pass of M1, M2, and M3, plus initial tests for M4. It does not mean those milestones are accepted or complete: actual execution evidence, team review, screenshots, final documentation, and presentation remain outstanding.
+As of 2026-12-14 (`main` at `e029c0a`):
+
+- **M1–M2:** implemented in PR #38 (backend and maths), with evidence in [backend-math-spec.md](backend-math-spec.md#requirements-crosswalk). `[F-M1-04]` is still open for QA's edge-case matrix.
+- **M3:** implemented in PR #39 (UI), with evidence in [ui-verification.md](ui-verification.md). Manual screen reader, cross-browser and phone checks are pending.
+- **M0:** scope and requirements reviews are recorded in [scope-review.md](scope-review.md) and [requirements-review.md](requirements-review.md) and await team sign-off.
+- **M4–M5:** not started beyond the automated tests.
+
+Implemented does not mean accepted. Under the handoff rule in [role-task-plan.md](role-task-plan.md), a milestone is complete only once its evidence has been reviewed, every member can explain it, and the instructor's requirements are confirmed.
