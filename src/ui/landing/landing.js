@@ -178,10 +178,12 @@ if (hasGsap) {
     const blurIn = (targets, trigger, { y = 28, x = 0, stagger = 0, start = "top 88%", end = "bottom 12%" } = {}) => {
       const els = gsap.utils.toArray(targets);
       const box = gsap.utils.toArray(trigger)[0];
-      const hidden = (dir) => ({ x: x * dir, y: y * dir, autoAlpha: 0, filter: "blur(14px)" });
+      // Opacity, not autoAlpha: visibility: hidden would take links and tabs out of the Tab order
+      // until they are scrolled to. Focusing one scrolls it into view, which reveals it.
+      const hidden = (dir) => ({ x: x * dir, y: y * dir, opacity: 0, filter: "blur(14px)" });
       gsap.set(els, hidden(1));
       const show = () => gsap.to(els, {
-        x: 0, y: 0, autoAlpha: 1, filter: "blur(0px)", duration: 1.2, ease: "power3.out", stagger, overwrite: true,
+        x: 0, y: 0, opacity: 1, filter: "blur(0px)", duration: 1.2, ease: "power3.out", stagger, overwrite: true,
         onComplete: () => gsap.set(els, { clearProps: "filter" }),
       });
       // dir -1: leaving over the top, so it drifts up; dir 1: leaving at the bottom, so it sinks.
