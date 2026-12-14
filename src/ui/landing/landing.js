@@ -124,6 +124,10 @@ if (hasGsap) {
       });
     }
 
+    // Links into the pinned sections go to a point in their scroll, not to the element: a
+    // pinned section's box is shifted while it is pinned or after it, so its position is wrong.
+    const pinnedAnchors = {};
+
     // Smooth scrolling, driven by GSAP's ticker so ScrollTrigger stays in sync.
     if (window.Lenis) {
       lenis = new Lenis({ duration: 1.15, smoothWheel: true });
@@ -132,10 +136,13 @@ if (hasGsap) {
       gsap.ticker.add(raf);
       gsap.ticker.lagSmoothing(0);
       const onAnchor = (event) => {
-        const target = document.querySelector(event.currentTarget.getAttribute("href"));
+        const href = event.currentTarget.getAttribute("href");
+        const target = document.querySelector(href);
         if (!target) return;
         event.preventDefault();
-        lenis.scrollTo(target, { offset: -10 });
+        const pinned = pinnedAnchors[href]?.();
+        if (pinned != null) lenis.scrollTo(pinned);
+        else lenis.scrollTo(target, { offset: -10 });
       };
       const anchors = $$('a[href^="#"]');
       anchors.forEach((a) => a.addEventListener("click", onAnchor));
@@ -243,6 +250,8 @@ if (hasGsap) {
       tl.to({}, { duration: 0.5 }); // hold on the last screen before unpinning
       tourScroll = tl.scrollTrigger;
       tourProgressAt = (index) => (1 + index) / tl.duration();
+      // Start at the first step with the lid open, not at the very top of the pin.
+      pinnedAnchors["#tour"] = () => tourScroll.start + tourProgressAt(0) * (tourScroll.end - tourScroll.start);
       context.add(() => () => { tourScroll = null; tourProgressAt = null; });
     } else {
       // Smaller screens: no pinning; the lid opens and the laptop settles as it scrolls into view.
@@ -290,8 +299,10 @@ if (hasGsap) {
         scrollTrigger: { trigger: ".how", start: "top top", end: () => `+=${window.innerHeight * 3}`, pin: true, scrub: 0.8, anticipatePin: 1 },
       });
       deck.to({}, { duration: 0.3 }); // a beat on the first card
+      const landsAt = [0]; // timeline time at which each card has fully landed
       cards.slice(1).forEach((card, k) => {
         const at = deck.duration();
+        landsAt.push(at + 1);
         deck
           .to(wheel, { p: k + 1, onUpdate: renderWheel }, at)
           // the old card leaves in the first half, the new one lands in the second, so their glass never overlaps
@@ -310,6 +321,12 @@ if (hasGsap) {
         }
       });
       deck.to({}, { duration: 0.4 }); // hold on the last card before unpinning
+      const deckAt = (index) => {
+        const st = deck.scrollTrigger;
+        return st.start + (landsAt[index] / deck.duration()) * (st.end - st.start);
+      };
+      pinnedAnchors["#how"] = () => deckAt(0);
+      pinnedAnchors["#scope"] = () => deckAt(cards.findIndex((card) => card.id === "scope"));
     } else {
       // Smaller screens: the cards are a plain column and animate as they arrive.
       $$(".bento-card").forEach((card) => blurIn(card, card, { y: 60 }));
