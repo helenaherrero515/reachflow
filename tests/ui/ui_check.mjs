@@ -19,6 +19,9 @@ const PORT = 3123;
 const URL = `http://127.0.0.1:${PORT}/`;
 const shotArg = process.argv.indexOf("--screenshots");
 const SHOT_DIR = shotArg !== -1 ? resolve(process.argv[shotArg + 1]) : null;
+// Checks run at 1000px. Screenshots are taken at 1280px, so they show the planner's desktop
+// layout (at 1000px and below the sidebar stacks above the form).
+const WIDTH = SHOT_DIR ? 1280 : 1000;
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -63,7 +66,7 @@ const pending = new Map();
 
 async function startBrowser() {
   profile = mkdtempSync(join(tmpdir(), "reachflow-ui-"));
-  browser = spawn(findBrowser(), ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`, "--no-first-run", "--no-default-browser-check", "--window-size=1000,900", "about:blank"], { stdio: "ignore" });
+  browser = spawn(findBrowser(), ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`, "--no-first-run", "--no-default-browser-check", `--window-size=${WIDTH},900`, "about:blank"], { stdio: "ignore" });
   let port;
   for (let i = 0; i < 100 && !port; i++) {
     try { port = readFileSync(join(profile, "DevToolsActivePort"), "utf8").split("\n")[0]; } catch { await sleep(100); }
@@ -83,7 +86,7 @@ async function startBrowser() {
   };
   await send("Page.enable");
   await send("Runtime.enable");
-  await send("Emulation.setDeviceMetricsOverride", { width: 1000, height: 900, deviceScaleFactor: 1, mobile: false });
+  await send("Emulation.setDeviceMetricsOverride", { width: WIDTH, height: 900, deviceScaleFactor: 1, mobile: false });
 }
 
 function send(method, params = {}) {
@@ -155,7 +158,7 @@ async function shot(name) {
   mkdirSync(SHOT_DIR, { recursive: true });
   await sleep(900); // let the result reveal animation finish
   const { cssContentSize } = await send("Page.getLayoutMetrics");
-  const { data } = await send("Page.captureScreenshot", { format: "png", captureBeyondViewport: true, clip: { x: 0, y: 0, width: 1000, height: Math.ceil(cssContentSize.height), scale: 1 } });
+  const { data } = await send("Page.captureScreenshot", { format: "png", captureBeyondViewport: true, clip: { x: 0, y: 0, width: WIDTH, height: Math.ceil(cssContentSize.height), scale: 1 } });
   writeFileSync(join(SHOT_DIR, `${name}.png`), Buffer.from(data, "base64"));
 }
 
