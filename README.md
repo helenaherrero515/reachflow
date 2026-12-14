@@ -36,6 +36,21 @@ The local implementation is intentionally small and dependency-light. It include
 - Explanation area showing the formulas, recursive state, branch choices, and result.
 - JSON endpoints for health checks and schedule generation.
 
+## UI screenshots
+
+The screenshots below show the real planner running against the local backend. They cover the initial state, a completed worked example, the preview cap, and validation feedback.
+
+<div align="center">
+
+  <img src="screenshots/ui/01-initial.png" alt="ReachFlow initial planner state" width="48%" />
+  <img src="screenshots/ui/02-worked-example.png" alt="ReachFlow worked example with generated schedules" width="48%" />
+  <img src="screenshots/ui/03-preview-cap.png" alt="ReachFlow preview capped at 100 schedules" width="48%" />
+  <img src="screenshots/ui/07-validation-error.png" alt="ReachFlow validation error state" width="48%" />
+
+</div>
+
+See the [complete UI screenshot index](screenshots/ui/README.md) for the system design diagram, all captured states, inputs, requirements, and reproduction command.
+
 ## Mathematical foundation
 
 ReachFlow focuses on two Discrete Structures concepts:
