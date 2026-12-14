@@ -510,3 +510,26 @@ footer a:hover { color: #fff; }
   .corner-cta .cta-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .corner-cta::after, .corner-cta:hover::after { content: "↗"; max-width: none; margin: 0; opacity: 1; transform: none; }
 }
+
+/* ---------- Phones: tour layout ---------- */
+/* The tour only scrolls itself on wide screens, so narrower ones get the tap wording. */
+.intro-narrow { display: none; }
+@media (max-width: 899px) {
+  .intro-wide { display: none; }
+  .intro-narrow { display: inline; }
+}
+@media (max-width: 760px) {
+  /* Tour: heading, then the laptop, then the steps that switch its screen. */
+  .tour-section { min-height: 0; padding: 72px 20px 56px; }
+  .tour-grid { gap: 0; }
+  .tour-copy { display: contents; }
+  .tour-copy > .section-tag, .tour-copy > h2, .tour-intro { justify-self: center; text-align: center; }
+  .tour-section h2 { text-align: center; }
+  .tour-intro { max-width: 30ch; font-size: 16px; }
+  .tour-stage { order: 1; }
+  .laptop { --w: min(82vw, 440px); margin: 14em 0 44em; } /* the tilted base reaches ~34em below the box */
+  .tour-steps { order: 2; margin-top: 0; padding-left: 16px; }
+  .tour-tab { grid-template-columns: 30px 1fr; padding: 10px 14px; border-radius: 14px; }
+  .step-title { font-size: 18px; }
+  .step-desc > span { font-size: 14px; }
+}
