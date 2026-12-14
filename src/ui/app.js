@@ -89,17 +89,36 @@ function setStatus(state, text) {
   statusEl.textContent = text;
 }
 
+// Backend errors name the request field, e.g. "gap must be ..." or "templates[2].id must be unique."
+// Translate them to the labels people see, and find the control to mark as invalid.
+const NUMBER_LABELS = { horizon: "Planning days", contacts: "Exact contacts", gap: "Minimum gap" };
+const TEMPLATE_PARTS = { id: ["ID", ".template-id"], channel: ["channel", "select"], text: ["preview text", ".template-text"] };
+
+function describeError(error) {
+  const plain = (rest) => rest.replace(/\bhorizon\b/g, "planning days");
+  let match = /^(horizon|contacts|gap) (.*)$/.exec(error);
+  if (match) return { text: `${NUMBER_LABELS[match[1]]}: ${plain(match[2])}`, control: $(`#${match[1]}`) };
+  match = /^templates\[(\d+)\](?:\.(id|channel|text))? (.*)$/.exec(error);
+  if (match) {
+    const row = templates.children[Number(match[1])];
+    const [partLabel, selector] = TEMPLATE_PARTS[match[2]] ?? ["", null];
+    return { text: `Template ${Number(match[1]) + 1}${partLabel ? ` ${partLabel}` : ""}: ${plain(match[3])}`, control: row && selector ? row.querySelector(selector) : null };
+  }
+  return { text: error, control: null };
+}
+
 function markInvalidFields(controls) {
   form.querySelectorAll("[aria-invalid]").forEach((el) => el.removeAttribute("aria-invalid"));
   controls.forEach((el) => el?.setAttribute("aria-invalid", "true"));
 }
 
 function renderValidation(errors) {
-  markInvalidFields([]);
+  const described = errors.map(describeError);
+  markInvalidFields(described.map((d) => d.control));
   setStatus("error", `Input error: ${plural(errors.length, "problem")}`);
   output.innerHTML =
     `<div class="notice notice-error"><p class="notice-title"><span aria-hidden="true">!</span> Fix these inputs, then execute again</p>` +
-    `<ul>${errors.map((error) => `<li>${esc(error)}</li>`).join("")}</ul></div>`;
+    `<ul>${described.map((d) => `<li>${esc(d.text)}</li>`).join("")}</ul></div>`;
   output.focus();
 }
 
