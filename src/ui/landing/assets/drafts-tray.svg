@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 280" role="img" aria-label="Draft cadences resting in a locked drafts tray: nothing is sent">
+  <!-- "Sends nothing" illustration, drawn to sit on the page's blue glass. Original ReachFlow art. -->
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#eef3fb"/>
+    </linearGradient>
+    <linearGradient id="tray" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#dbe6f7"/>
+    </linearGradient>
+    <linearGradient id="lip" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c9d8ef"/>
+      <stop offset="1" stop-color="#e9f0fb"/>
+    </linearGradient>
+    <filter id="lift" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#08245a" flood-opacity=".22"/>
+    </filter>
+  </defs>
+
+  <!-- soft ground shadow -->
+  <ellipse cx="180" cy="262" rx="140" ry="9" fill="#08245a" opacity=".18"/>
+
+  <!-- back draft -->
+  <g transform="rotate(-9 150 112)" filter="url(#lift)">
+    <rect x="66" y="56" width="172" height="114" rx="16" fill="url(#paper)"/>
+    <path d="M78 70l74 52 74-52" fill="none" stroke="#c7d5ea" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- front draft, tagged as a draft -->
+  <g transform="rotate(6 212 100)" filter="url(#lift)">
+    <rect x="126" y="40" width="172" height="114" rx="16" fill="url(#paper)"/>
+    <path d="M138 54l74 52 74-52" fill="none" stroke="#c7d5ea" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="142" y="118" width="64" height="22" rx="11" fill="#ffcf3f"/>
+    <text x="174" y="133.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700" letter-spacing="1" fill="#3d2c00">DRAFT</text>
+  </g>
+
+  <!-- tray: a pocket the drafts rest in -->
+  <g filter="url(#lift)">
+    <path d="M36 150h84l14 24h92l14-24h84v70a28 28 0 0 1-28 28H64a28 28 0 0 1-28-28z" fill="url(#tray)"/>
+    <path d="M120 150l14 24h92l14-24" fill="none" stroke="url(#lip)" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="150" y="206" width="60" height="10" rx="5" fill="#c9d8ef"/>
+  </g>
+
+  <!-- lock badge: closed, so nothing leaves -->
+  <g transform="translate(298 176)" filter="url(#lift)">
+    <circle r="34" fill="#0b1b33"/>
+    <circle r="34" fill="none" stroke="#ffffff" stroke-opacity=".9" stroke-width="3"/>
+    <path d="M-10 -4v-8a10 10 0 0 1 20 0v8" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+    <rect x="-16" y="-5" width="32" height="24" rx="6" fill="#ffffff"/>
+    <circle cy="5" r="4" fill="#2fd08a"/>
+    <rect x="-1.5" y="6" width="3" height="7" rx="1.5" fill="#2fd08a"/>
+  </g>
+</svg>
