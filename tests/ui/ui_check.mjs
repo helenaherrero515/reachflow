@@ -153,6 +153,7 @@ const snapshot = () => js(`(() => ({
 async function shot(name) {
   if (!SHOT_DIR) return;
   mkdirSync(SHOT_DIR, { recursive: true });
+  await sleep(900); // let the result reveal animation finish
   const { cssContentSize } = await send("Page.getLayoutMetrics");
   const { data } = await send("Page.captureScreenshot", { format: "png", captureBeyondViewport: true, clip: { x: 0, y: 0, width: 1000, height: Math.ceil(cssContentSize.height), scale: 1 } });
   writeFileSync(join(SHOT_DIR, `${name}.png`), Buffer.from(data, "base64"));
@@ -315,15 +316,15 @@ async function run() {
     await load();
     await js(`document.activeElement.blur()`);
     const order = [];
-    for (let i = 0; i < 17; i++) {
+    for (let i = 0; i < 19; i++) {
       await key("Tab");
       order.push(await js(`(() => { const el = document.activeElement; return el.getAttribute("aria-label") || el.id || el.textContent.trim(); })()`));
     }
-    eq(order, ["horizon", "contacts", "gap",
+    eq(order, ["new-run", "About ReachFlow", "horizon", "contacts", "gap",
       "Template 1 ID", "Template 1 channel", "Template 1 preview text", "Remove template 1",
       "Template 2 ID", "Template 2 channel", "Template 2 preview text", "Remove template 2",
       "Template 3 ID", "Template 3 channel", "Template 3 preview text", "Remove template 3",
-      "add-template", "Execute algorithm"], "tab order");
+      "add-template", "Generate schedules"], "tab order");
     return `${order.length} stops in order`;
   });
 
