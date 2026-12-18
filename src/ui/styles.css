@@ -506,7 +506,10 @@ button { font: inherit; cursor: pointer; }
   .metric { flex-direction: row; align-items: baseline; }
   .metric small { flex: 1; }
   .metric strong { font-size: 22px; }
-  .schedule-head, .schedule { grid-template-columns: 24px repeat(var(--days, 3), minmax(34px, 1fr)); gap: 3px; padding: 5px 6px; }
+  .preview-bar { align-items: flex-start; flex-wrap: wrap; }
+  .schedule-scroll { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+  .schedule-head, .schedule { grid-template-columns: 24px repeat(var(--days, 3), minmax(58px, 1fr)); min-width: calc(48px + (var(--days, 3) * 58px)); gap: 6px; padding: 6px 8px; }
+  .day { min-height: 32px; display: grid; place-items: center; }
 }
 
 @media (prefers-reduced-motion: reduce) {
