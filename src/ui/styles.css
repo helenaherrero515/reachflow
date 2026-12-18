@@ -496,7 +496,11 @@ button { font: inherit; cursor: pointer; }
   .form-foot { padding: 0 16px 16px; }
   .step-sub { margin-left: 0; }
   .quickstart { grid-template-columns: 1fr; }
-  .template-head, .template-row { grid-template-columns: 50px 80px minmax(0, 1fr) 28px; gap: 5px; }
+  .template-head { display: none; }
+  .template-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 30px; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .template-row:last-child { border-bottom: 0; }
+  .template-row .template-text { grid-column: 1 / -1; }
+  .template-row .remove { grid-column: 3; grid-row: 1; }
   .metrics { grid-template-columns: 1fr; gap: 6px; }
   .op { display: none; }
   .metric { flex-direction: row; align-items: baseline; }
