@@ -491,7 +491,7 @@ button { font: inherit; cursor: pointer; }
   input, select { font-size: 16px; }
   main { padding: 20px max(16px, env(safe-area-inset-left)) calc(28px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-right)); }
   .page-head { flex-direction: column; gap: 12px; }
-  .page-title { font-size: 23px; }
+  .page-title { max-width: 12ch; font-size: clamp(23px, 8vw, 28px); line-height: 1.08; }
   .step-block, .rs, .banner, .explanation { padding-left: 16px; padding-right: 16px; }
   .form-foot { padding: 0 16px 16px; }
   .step-sub { margin-left: 0; }
@@ -510,6 +510,18 @@ button { font: inherit; cursor: pointer; }
   .schedule-scroll { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
   .schedule-head, .schedule { grid-template-columns: 24px repeat(var(--days, 3), minmax(58px, 1fr)); min-width: calc(48px + (var(--days, 3) * 58px)); gap: 6px; padding: 6px 8px; }
   .day { min-height: 32px; display: grid; place-items: center; }
+}
+
+@media (max-width: 360px) {
+  main { padding-left: max(12px, env(safe-area-inset-left)); padding-right: max(12px, env(safe-area-inset-right)); }
+  .sidebar { padding-left: 12px; padding-right: 12px; }
+  .sidebar .brand { padding-left: 0; }
+  .new-run { margin-left: 0; flex: 1 1 100%; }
+  .run-list { margin-inline: -4px; padding-inline: 4px; }
+  .step-block, .rs, .banner, .explanation { padding-left: 12px; padding-right: 12px; }
+  .form-foot { padding-left: 12px; padding-right: 12px; }
+  .param { grid-template-columns: 24px minmax(0, 1fr) 78px; column-gap: 8px; }
+  .template-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 28px; gap: 6px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
